@@ -13,14 +13,8 @@ import { getAllPosts } from "@/lib/posts/api";
 import { formatDateAbbr } from "@/lib/utils";
 import { MetadataRoute } from "next";
 
-/**
- * The sitemap tells web scrapers, like Google's, about the routes within our application.
- * Importantly, this includes:
- *   - their *relative* priority (putting them all at 1 makes crawlers unhappy), and
- *   - their update frequency.
- *
- * More information: https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap
- */
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes: MetadataRoute.Sitemap = [
     {
@@ -89,5 +83,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
-  return routes;
+  // Next.js 16.2 inserts URLs directly into XML, including the & in /Leo&Cate.
+  return routes.map((route) => ({
+    ...route,
+    url: route.url.replaceAll("&", "&amp;"),
+  }));
 }
