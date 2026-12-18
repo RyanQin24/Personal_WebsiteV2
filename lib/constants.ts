@@ -26,7 +26,6 @@ export const URL_MY_EMAIL = `mailto:${MY_EMAIL_ADDRESS}`;
 export const COPYRIGHT_STRING = `© ${new Date().getFullYear()} Josiah Plett`;
 
 export const VISITOR_EXPIRATION = 60 * 60 * 24; // Visits are considered unique again after 24 hours.
-export const FALLBACK_TOTAL_VISITORS = 18836;
 
 export const META_TITLE_HOME = "Ryan Qin";
 export const META_DESCRIPTION_HOME =

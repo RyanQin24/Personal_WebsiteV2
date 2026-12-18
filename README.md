@@ -7,7 +7,6 @@ Source code for Ryan Qin's portfolio at [ryanqin.com](https://ryanqin.com).
 - Framework: [Next.js](https://nextjs.org/)
 - Hosting: [Vercel](https://vercel.com)
 - Styling: [shadcn/ui](https://ui.shadcn.com/) with [Tailwind CSS](https://tailwindcss.com)
-- Database: [Redis](https://redis.io/) with [Upstash](https://upstash.com/)
 - Design: [Figma](https://figma.com)
 
 ### Features
@@ -47,24 +46,6 @@ your device. See [the music folder guide](public/music/README.md) for details.
 <details>
 <summary>Developer to-dos</summary>
 <br>
-
-- [x] Solve Next.js security vulnerability by upgrading to Next.js 16 ([resource](https://vercel.com/kb/bulletin/react2shell#how-to-upgrade-for-next.js))
-- [ ] Improve metadata on all pages by fixing SSG metadata, and using SEO tools beyond metadata and sitemaps.
-- [ ] Hook up Vercel Analytics and then Use the data to inform my next updates.
-- [x] Allow book contents to be written entirely in markdown.
-  - [x] Make the actual introduction separate, and above the main titles.
-    - [ ] Include an inline image in the primary intro, showing progression.
-  - [x] Decide if I even want pseudocode at all (it's a lot of work)...
-    - [x] Remove pseudocode from the plan.
-  - [x] Gutter citations.
-    - [x] Ensure they change when the screen gets smaller.
-  - [x] On mobile, ensure images are in the correct spot between paragraphs, not clumped at the end.
-    - [x] Remove images from the right column on big screens.
-  - [x] Show on my Writing page.
-  - [x] Dynamic reading time estimates.
-  - [ ] Display books using cards.
-  - [ ] Fix up the Posts & Books display code, and fix old writing->posts redirecting.
-  - [ ] (After writing) Toss in relevant links throughout (in the form of citations?).
 
 </details>
 
