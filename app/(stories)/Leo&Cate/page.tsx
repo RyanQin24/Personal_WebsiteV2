@@ -1,8 +1,12 @@
+import CateSplash from "@/components/stories/CateSplash";
 import CateTerminal from "@/components/stories/CateTerminal";
 import { getLeoAndCate } from "@/lib/books/api";
 import { BASE_URL, PATH_LEO_AND_CATE } from "@/lib/constants";
 import { getOGData } from "@/lib/utils";
 import { Metadata } from "next/types";
+
+// Set to 0 to skip the startup screen.
+const SPLASH_SECONDS = 5;
 
 export function generateMetadata(): Metadata {
   const story = getLeoAndCate();
@@ -24,9 +28,12 @@ export default function LeoAndCate() {
   const story = getLeoAndCate();
 
   return (
-    <CateTerminal
-      title={story.subtitle || story.title}
-      output={story.content.trim()}
-    />
+    <>
+      <CateSplash seconds={SPLASH_SECONDS} />
+      <CateTerminal
+        title={story.subtitle || story.title}
+        output={story.content.trim()}
+      />
+    </>
   );
 }
