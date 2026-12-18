@@ -2,13 +2,13 @@ import "./globals.css";
 
 import TopLoader from "@/components/layouts/TopLoader";
 import {
+  AUTHOR,
   BASE_URL,
   META_DESCRIPTION_HOME,
   META_TITLE_HOME,
   THEME_DARK_PRIMARY,
   THEME_LIGHT_PRIMARY,
 } from "@/lib/constants";
-import { AUTHOR } from "@/lib/posts/constants";
 import { cn, getOGData } from "@/lib/utils";
 import { ThemeProvider } from "next-themes";
 import { JetBrains_Mono } from "next/font/google";

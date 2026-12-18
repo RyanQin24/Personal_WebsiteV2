@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { useMeasure } from "react-use";
-import Photo, { LoadMethod } from "./Photo";
+import Photo from "./Photo";
 
 export type MasonryImage = {
   src: string;
@@ -11,13 +11,10 @@ export type MasonryImage = {
   year: string;
   /** Image's original size in pixels. [width, height] */
   size: [number, number];
-  /** See `[root]/scripts/generateBlurData/README.md` for more information. */
-  blurDataURL?: string;
 };
 
 type MasonryLayoutProps = {
   images: MasonryImage[];
-  loadMethod?: LoadMethod;
 };
 
 /**
@@ -25,7 +22,6 @@ type MasonryLayoutProps = {
  */
 export default function MasonryLayout({
   images,
-  loadMethod = "border",
 }: MasonryLayoutProps) {
   const [ref, { width }] = useMeasure<HTMLDivElement>();
 
@@ -62,7 +58,6 @@ export default function MasonryLayout({
                   key={image.src}
                   image={image}
                   priority={j === 0}
-                  loadMethod={loadMethod}
                 />
               );
             })}

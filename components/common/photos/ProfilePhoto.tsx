@@ -1,10 +1,8 @@
 "use client";
 
-import { AUTHOR } from "@/lib/posts/constants";
+import { AUTHOR } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { useTheme } from "next-themes";
-import Image from "next/image";
-import { useEffect, useState } from "react";
 
 type ProfilePhotoProps = {
   /** Either one image, or an array of images for different themes: [light, dark]. */
@@ -14,13 +12,7 @@ type ProfilePhotoProps = {
 };
 
 export default function ProfilePhoto({ src, size }: ProfilePhotoProps) {
-  const [isLoaded, setIsLoaded] = useState(false);
   const { resolvedTheme, setTheme } = useTheme();
-  const [activeImage, setActiveImage] = useState(0);
-
-  useEffect(() => {
-    setActiveImage(resolvedTheme === "dark" ? 1 : 0);
-  }, [resolvedTheme]);
 
   const handleClick = () => {
     setTheme(resolvedTheme === "dark" ? "light" : "dark");
@@ -35,7 +27,7 @@ export default function ProfilePhoto({ src, size }: ProfilePhotoProps) {
       onClick={handleClick}
     >
       {images.map((imageSrc, index) => (
-        <Image
+        <img
           key={index}
           src={imageSrc}
           aria-label={`${index === 1 ? "Dark" : "Light"} Profile Photo | ${
@@ -46,12 +38,11 @@ export default function ProfilePhoto({ src, size }: ProfilePhotoProps) {
           }`}
           width={sizes[index]}
           height={sizes[index]}
-          priority
+          fetchPriority="high"
           draggable={false}
-          onLoad={() => setIsLoaded(true)}
           className={cn(
-            "absolute inset-0 transition-all duration-200 rounded-full cursor-pointer",
-            isLoaded && activeImage === index ? "opacity-100" : "opacity-0",
+            "absolute inset-0 transition-opacity duration-200 rounded-full cursor-pointer",
+            index === 0 ? "opacity-100 dark:opacity-0" : "opacity-0 dark:opacity-100",
           )}
         />
       ))}

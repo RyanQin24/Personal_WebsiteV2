@@ -5,6 +5,8 @@ import {
 } from "@/lib/constants";
 import { MetadataRoute } from "next";
 
+export const dynamic = "force-static";
+
 // Docs for this file: https://nextjs.org/docs/app/api-reference/file-conventions/metadata/manifest#generate-a-manifest-file
 export default function manifest(): MetadataRoute.Manifest {
   return {

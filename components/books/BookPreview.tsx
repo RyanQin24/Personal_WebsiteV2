@@ -1,5 +1,4 @@
 import { Book } from "@/lib/books/types";
-import Image from "next/image";
 import Link from "next/link";
 
 // Fixed-height slots let logos fill the row padding without making the row taller.

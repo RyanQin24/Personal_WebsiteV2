@@ -1,11 +1,11 @@
 import CateTerminal from "@/components/stories/CateTerminal";
-import { getBookBySlug } from "@/lib/books/api";
+import { getLeoAndCate } from "@/lib/books/api";
 import { BASE_URL, PATH_LEO_AND_CATE } from "@/lib/constants";
 import { getOGData } from "@/lib/utils";
 import { Metadata } from "next/types";
 
 export function generateMetadata(): Metadata {
-  const story = getBookBySlug("Leo&Cate");
+  const story = getLeoAndCate();
 
   return {
     title: story.title,
@@ -21,7 +21,7 @@ export function generateMetadata(): Metadata {
 }
 
 export default function LeoAndCate() {
-  const story = getBookBySlug("Leo&Cate");
+  const story = getLeoAndCate();
 
   return (
     <CateTerminal

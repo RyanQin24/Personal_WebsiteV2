@@ -2,7 +2,7 @@ import readmeStyles from "@/components/projects/ProjectReadme.module.css";
 import projectStyles from "@/components/projects/Projects.module.css";
 import imageAssetMap from "@/content/projects/breadboard-cpu-assets.json";
 import { BASE_URL, PATH_BREADBOARD_CPU, PATH_PROJECTS } from "@/lib/constants";
-import markdownToHtml from "@/lib/posts/markdownToHtml";
+import markdownToHtml from "@/lib/markdownToHtml";
 import { getOGData } from "@/lib/utils";
 import { readFile } from "node:fs/promises";
 import path from "node:path";

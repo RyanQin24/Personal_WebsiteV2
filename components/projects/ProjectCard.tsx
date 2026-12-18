@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import ProjectLinks from "./ProjectLinks";
@@ -17,12 +16,12 @@ function ProjectImage({
       className={styles.imageFrame}
       style={image.aspectRatio ? { "--project-image-ratio": image.aspectRatio } as CSSProperties : undefined}
     >
-      <Image
+      <img
         src={image.src}
         alt={image.alt}
-        fill
-        sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 767px) calc(100vw - 128px), (max-width: 1099px) 34vw, 320px"
-        priority={priority}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        className="absolute inset-0 h-full w-full"
         style={{ objectFit: image.fit ?? "cover", objectPosition: image.position ?? "center" }}
       />
     </div>

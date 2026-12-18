@@ -4,11 +4,12 @@ export const BASE_URL = isProd()
   ? "https://ryanqin.com"
   : "http://localhost:3000";
 
+export const AUTHOR = { name: "Josiah Plett", url: BASE_URL };
+
 export const PATH_HOME = "/";
 export const PATH_ABOUT = "/about";
 export const PATH_PROJECTS = "/projects";
 export const PATH_BREADBOARD_CPU = "/projects/breadboard-cpu";
-export const PATH_WRITING_DEPRECATED = "/posts";
 export const PATH_WRITING = "/writing";
 export const PATH_DSP = "/DSP";
 export const PATH_LEO_AND_CATE = "/Leo&Cate";

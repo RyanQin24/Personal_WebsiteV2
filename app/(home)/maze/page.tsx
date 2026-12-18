@@ -57,7 +57,6 @@ export default async function Maze() {
               image={image}
               priority={i === 0}
               light={false}
-              loadMethod="border"
             />
           );
         })}
@@ -79,7 +78,7 @@ export default async function Maze() {
       </NavButton>
       <section className="flex justify-center items-center mt-8 mb-4">
         <div className="w-1/2 sm:w-1/3">
-          <Photo image={photo} light={false} loadMethod="border" />
+          <Photo image={photo} light={false} />
         </div>
       </section>
     </div>

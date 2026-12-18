@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { CSSProperties } from "react";
 import type { Experience } from "./types";
 import styles from "./Experiences.module.css";
@@ -15,14 +14,14 @@ function CompanyLogo({ logo }: { logo: Experience["logo"] }) {
 
   if (logo.appearance === "original") {
     return (
-      <Image
+      <img
         className={styles.originalLogo}
         src={logo.src}
         width={logo.width}
         height={logo.height}
         style={logoStyle}
         alt=""
-        unoptimized
+        loading="lazy"
       />
     );
   }

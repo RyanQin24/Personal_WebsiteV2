@@ -9,8 +9,6 @@ import {
   PATH_DSP,
   PATH_WRITING,
 } from "@/lib/constants";
-import { getAllPosts } from "@/lib/posts/api";
-import { formatDateAbbr } from "@/lib/utils";
 import { MetadataRoute } from "next";
 
 export const dynamic = "force-static";
@@ -71,17 +69,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.3,
     },
   ];
-
-  const blogs = getAllPosts();
-
-  blogs.forEach((post) => {
-    routes.push({
-      url: `${BASE_URL}${PATH_WRITING}/${post.slug}`,
-      lastModified: formatDateAbbr(new Date(post.date)),
-      changeFrequency: "yearly",
-      priority: 0.2,
-    });
-  });
 
   // Next.js 16.2 inserts URLs directly into XML, including the & in /Leo&Cate.
   return routes.map((route) => ({

@@ -4,6 +4,7 @@ import {
   PATH_ABOUT,
   PATH_HOME,
   PATH_DSP,
+  PATH_LEO_AND_CATE,
   PATH_WRITING,
   PATH_PROJECTS,
 } from "@/lib/constants";
@@ -15,7 +16,7 @@ import NavButton from "../common/links/NavButton";
 import styles from "./Navigation.module.css";
 
 export default function Navigation() {
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/\/$/, "") || PATH_HOME;
   const [menuOpen, setMenuOpen] = useState(false);
   const menuId = useId();
   const navigationRef = useRef<HTMLElement>(null);
@@ -31,7 +32,11 @@ export default function Navigation() {
     },
   ];
   const moreLinks = [
-    { href: PATH_WRITING, label: "Writing", active: pathname.includes(PATH_WRITING) },
+    {
+      href: PATH_WRITING,
+      label: "Writing",
+      active: pathname === PATH_WRITING || pathname === PATH_LEO_AND_CATE,
+    },
     { href: PATH_DSP, label: "DSP!", active: pathname === PATH_DSP },
   ];
 
