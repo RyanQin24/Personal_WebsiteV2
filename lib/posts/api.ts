@@ -11,8 +11,14 @@ function filterSlugs(slugs: string[]): string[] {
   });
 }
 
-export function getPostSlugs() {
-  const allSlugs: string[] = fs.readdirSync(postsDirectory);
+export function getPostSlugs(): string[] {
+  if (!fs.existsSync(postsDirectory)) {
+    return [];
+  }
+
+  const allSlugs = fs
+    .readdirSync(postsDirectory)
+    .filter((file) => file.endsWith(".md"));
 
   return filterSlugs(allSlugs);
 }

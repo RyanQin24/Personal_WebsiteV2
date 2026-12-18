@@ -99,8 +99,6 @@ export async function generateStaticParams() {
   const posts = getAllPosts();
 
   return posts.map((post) => ({
-    params: {
-      slug: [post.slug],
-    },
+    slug: [post.slug],
   }));
 }
