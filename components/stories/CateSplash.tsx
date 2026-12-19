@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import styles from "./CateSplash.module.css";
 
 export default function CateSplash({ seconds }: { seconds: number }) {
   const image = useRef<HTMLImageElement>(null);
@@ -39,14 +40,14 @@ export default function CateSplash({ seconds }: { seconds: number }) {
       type="button"
       aria-label="Skip Cate startup and open the terminal"
       onClick={() => setVisible(false)}
-      className="fixed inset-0 z-[100] h-dvh w-full bg-[#030710]"
+      className={styles.splash}
     >
       <img
         ref={image}
         src="/images/stories/Cate-Bridal-Carry-Fiance-Edition.gif"
         alt="Cate Fiancé Edition — Syncing with Leo"
         fetchPriority="high"
-        className="h-full w-full object-contain"
+        className="absolute inset-0 h-full w-full object-contain"
       />
     </button>
   );

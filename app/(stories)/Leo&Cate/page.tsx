@@ -6,7 +6,7 @@ import { getOGData } from "@/lib/utils";
 import { Metadata } from "next/types";
 
 // Set to 0 to skip the startup screen.
-const SPLASH_SECONDS = 5;
+const SPLASH_SECONDS = 8;
 
 export function generateMetadata(): Metadata {
   const story = getLeoAndCate();

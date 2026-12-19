@@ -1,0 +1,22 @@
+/* Let the existing navigation take its natural height above the splash. */
+main:has(> .splash) {
+  height: 100vh;
+  height: 100dvh;
+  flex: none;
+}
+
+.splash {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  align-self: center;
+  width: 100vw;
+  background: #030710;
+  cursor: pointer;
+  outline-offset: -3px;
+}
+
+/* Keep the terminal and footer out of the tab order until startup finishes. */
+.splash ~ * {
+  display: none;
+}
