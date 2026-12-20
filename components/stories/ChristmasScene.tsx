@@ -5,20 +5,13 @@ import { CHRISTMAS_TRACK } from "@/lib/audio/christmas";
 
 export default function ChristmasScene({ onExit }: { onExit: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const image = useRef<HTMLImageElement>(null);
   const audio = useRef<HTMLAudioElement>(null);
   const [failed, setFailed] = useState(false);
   const [needsTap, setNeedsTap] = useState(false);
 
-  function syncPlayback() {
+  function playMusic() {
     const player = audio.current;
-    const gif = image.current;
-    if (!player) return;
-    if (!dialog.current?.open || document.hidden || !gif?.complete ||
-        !gif.naturalWidth || !gif.getClientRects().length) {
-      player.pause();
-      return;
-    }
+    if (!player || !dialog.current?.open) return;
     player.play().catch((error) => {
       if (error.name !== "AbortError") setNeedsTap(true);
     });
@@ -29,14 +22,12 @@ export default function ChristmasScene({ onExit }: { onExit: () => void }) {
     const player = audio.current!;
     const pause = () => player.pause();
     modal.showModal();
-    syncPlayback();
-    document.addEventListener("visibilitychange", syncPlayback);
+    playMusic();
     window.addEventListener("pagehide", pause);
-    window.addEventListener("pageshow", syncPlayback);
+    window.addEventListener("pageshow", playMusic);
     return () => {
-      document.removeEventListener("visibilitychange", syncPlayback);
       window.removeEventListener("pagehide", pause);
-      window.removeEventListener("pageshow", syncPlayback);
+      window.removeEventListener("pageshow", playMusic);
       pause();
       modal.close();
     };
@@ -59,11 +50,9 @@ export default function ChristmasScene({ onExit }: { onExit: () => void }) {
         <p role="alert" className="grid h-full place-items-center">Christmas GIF unavailable.</p>
       ) : (
         <img
-          ref={image}
           src="/images/stories/Christmas.gif"
           alt="Leo and Cate beside a Christmas tree and fireplace"
           className="h-full w-full object-contain"
-          onLoad={syncPlayback}
           onError={() => { audio.current?.pause(); setFailed(true); }}
         />
       )}
@@ -74,7 +63,7 @@ export default function ChristmasScene({ onExit }: { onExit: () => void }) {
         × Exit
       </button>
       {needsTap && !failed && (
-        <button type="button" onClick={syncPlayback}
+        <button type="button" onClick={playMusic}
           className="absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full bg-black/80 px-5 py-3">
           Play music
         </button>

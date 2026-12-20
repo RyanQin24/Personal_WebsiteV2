@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { flushSync } from "react-dom";
 import styles from "./CateTerminal.module.css";
 import ChristmasScene from "./ChristmasScene";
 
@@ -47,7 +48,8 @@ export default function TerminalPrompt() {
     setCommand("");
     if (command.trim().toLowerCase() === "christmas.lc") {
       inputRef.current?.blur();
-      setShowChristmas(true);
+      // Mount and start audio within the user's submit gesture.
+      flushSync(() => setShowChristmas(true));
       return;
     }
     inputRef.current?.focus({ preventScroll: true });
