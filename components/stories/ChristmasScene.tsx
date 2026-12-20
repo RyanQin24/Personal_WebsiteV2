@@ -7,6 +7,7 @@ export default function ChristmasScene({ onExit }: { onExit: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const audio = useRef<HTMLAudioElement>(null);
   const [failed, setFailed] = useState(false);
+  const [mobileFailed, setMobileFailed] = useState(false);
   const [needsTap, setNeedsTap] = useState(false);
 
   function playMusic() {
@@ -49,12 +50,24 @@ export default function ChristmasScene({ onExit }: { onExit: () => void }) {
       {failed ? (
         <p role="alert" className="grid h-full place-items-center">Christmas GIF unavailable.</p>
       ) : (
-        <img
-          src="/images/stories/Christmas.gif"
-          alt="Leo and Cate beside a Christmas tree and fireplace"
-          className="h-full w-full object-contain"
-          onError={() => { audio.current?.pause(); setFailed(true); }}
-        />
+        <picture className="block h-full w-full">
+          {!mobileFailed && (
+            <source media="(max-width: 639px)" srcSet="/images/stories/Christmas-mobile.gif" />
+          )}
+          <img
+            src="/images/stories/Christmas.gif"
+            alt="Leo and Cate beside a Christmas tree and fireplace"
+            className="h-full w-full object-contain"
+            onError={(event) => {
+              if (!mobileFailed && event.currentTarget.currentSrc.endsWith("/Christmas-mobile.gif")) {
+                setMobileFailed(true);
+                return;
+              }
+              audio.current?.pause();
+              setFailed(true);
+            }}
+          />
+        </picture>
       )}
       <audio ref={audio} src={`/music/${CHRISTMAS_TRACK}`} preload="none" loop
         onPlaying={() => setNeedsTap(false)} />
