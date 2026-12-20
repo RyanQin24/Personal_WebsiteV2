@@ -1,5 +1,6 @@
 import { lstat, readdir } from "node:fs/promises";
 import { join } from "node:path";
+import { CHRISTMAS_TRACK } from "./christmas";
 
 export type MusicTrack = {
   filename: string;
@@ -24,7 +25,9 @@ export async function listMusicTracks(): Promise<MusicTrack[]> {
 
     const entries = await readdir(directory, { withFileTypes: true });
     return entries
-      .filter((entry) => entry.isFile() && isMusicFilename(entry.name))
+      .filter((entry) =>
+        entry.isFile() && entry.name !== CHRISTMAS_TRACK && isMusicFilename(entry.name)
+      )
       .map((entry) => ({
         filename: entry.name,
         title: entry.name.replace(/\.wav$/i, "").replace(/[-_]+/g, " ").trim() || entry.name,

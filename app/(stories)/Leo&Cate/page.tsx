@@ -5,8 +5,9 @@ import { BASE_URL, PATH_LEO_AND_CATE } from "@/lib/constants";
 import { getOGData } from "@/lib/utils";
 import { Metadata } from "next/types";
 
-// Set to 0 to skip the startup screen.
-const SPLASH_SECONDS = 8;
+// Set either duration to 0 to skip that screen.
+const BIOS_SECONDS = 8;
+const OS_SECONDS = 8;
 
 export function generateMetadata(): Metadata {
   const story = getLeoAndCate();
@@ -29,7 +30,7 @@ export default function LeoAndCate() {
 
   return (
     <>
-      <CateSplash seconds={SPLASH_SECONDS} />
+      <CateSplash biosSeconds={BIOS_SECONDS} osSeconds={OS_SECONDS} />
       <CateTerminal
         title={story.subtitle || story.title}
         output={story.content.trim()}

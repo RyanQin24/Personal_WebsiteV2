@@ -3,15 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./CateSplash.module.css";
 
-export default function CateSplash({ seconds }: { seconds: number }) {
+type SplashProps = { biosSeconds: number; osSeconds: number };
+
+export default function CateSplash({ biosSeconds, osSeconds }: SplashProps) {
+  const [step, setStep] = useState(biosSeconds > 0 ? 0 : 1);
+  const seconds = step === 0 ? biosSeconds : osSeconds;
   const image = useRef<HTMLImageElement>(null);
-  const [visible, setVisible] = useState(seconds > 0);
 
   useEffect(() => {
     const photo = image.current;
-    if (!photo || !visible) return;
+    if (!photo) return;
 
-    const dismiss = () => setVisible(false);
+    const dismiss = () => setStep(step + 1);
     // Allow slow connections time to load, but never block the terminal indefinitely.
     let timer = window.setTimeout(dismiss, 15000);
     const start = () => {
@@ -31,21 +34,24 @@ export default function CateSplash({ seconds }: { seconds: number }) {
       photo.removeEventListener("load", start);
       photo.removeEventListener("error", dismiss);
     };
-  }, [seconds, visible]);
+  }, [seconds, step]);
 
-  if (!visible) return null;
+  if (step > 1 || seconds <= 0) return null;
 
   return (
     <button
       type="button"
-      aria-label="Skip Cate startup and open the terminal"
-      onClick={() => setVisible(false)}
+      aria-label={step === 0 ? "Skip CateBIOS" : "Skip CateOS and open the terminal"}
+      onClick={() => setStep(step + 1)}
       className={styles.splash}
     >
       <img
+        key={step}
         ref={image}
-        src="/images/stories/Cate-Bridal-Carry-Fiance-Edition.gif"
-        alt="Cate Fiancé Edition — Syncing with Leo"
+        src={step === 0
+          ? "/images/stories/Cate-Bridal-Carry-Fiance-Edition.gif"
+          : "/images/stories/CateOS-Extended.gif"}
+        alt={step === 0 ? "CateBIOS — Syncing with Leo" : "CateOS — Initializing"}
         fetchPriority="high"
         className="absolute inset-0 h-full w-full object-contain"
       />

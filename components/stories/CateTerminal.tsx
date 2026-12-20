@@ -31,7 +31,7 @@ export default function CateTerminal({
           {title}
         </h1>
         <span className={styles.session} aria-hidden="true">
-          tty.cate
+          tty.LC
         </span>
       </header>
 
