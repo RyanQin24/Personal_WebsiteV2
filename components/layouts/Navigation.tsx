@@ -13,11 +13,13 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Button } from "../ui/button";
 import { ThemeToggle } from "../atoms/ThemeToggle";
 import NavButton from "../common/links/NavButton";
+import ChristmasScene from "../stories/ChristmasScene";
 import styles from "./Navigation.module.css";
 
 export default function Navigation() {
   const pathname = usePathname().replace(/\/$/, "") || PATH_HOME;
   const [menuOpen, setMenuOpen] = useState(false);
+  const [christmasOpen, setChristmasOpen] = useState(false);
   const menuId = useId();
   const navigationRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -120,8 +122,23 @@ export default function Navigation() {
         ))}
       </div>
       <div className={styles.themeToggle}>
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          className="cursor-pointer"
+          aria-label="Open Christmas mode"
+          aria-haspopup="dialog"
+          onClick={() => {
+            closeMenu();
+            setChristmasOpen(true);
+          }}
+        >
+          <span aria-hidden="true" className="text-base">🎄</span>
+        </Button>
         <ThemeToggle />
       </div>
+      {christmasOpen && <ChristmasScene onExit={() => setChristmasOpen(false)} />}
     </nav>
   );
 }
