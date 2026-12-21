@@ -1,0 +1,56 @@
+.page {
+  width: 100%;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: #090a0e;
+  color: #fafafa;
+}
+
+.frame {
+  width: min(100vw, 177.7778dvh);
+  position: relative;
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+}
+
+.actions {
+  position: absolute;
+  inset: 89% 0 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.actions > * {
+  height: 42px;
+  border: 1px solid #6d343f;
+  background: #171319;
+  color: inherit;
+  font-weight: 600;
+}
+
+.actions > a {
+  border-color: #ff4856;
+  background: #b91027;
+}
+
+.actions > :is(a, button:enabled):hover {
+  background: #dc1731;
+  color: white;
+}
+
+@media (orientation: portrait) {
+  .frame { width: min(100vw, 46.2085dvh); }
+  .actions { inset: 85% 0 2%; }
+}
+
+/* On short screens, reserve a separate row below the artwork. */
+@media (orientation: landscape) and (max-height: 480px), (orientation: landscape) and (max-width: 800px) {
+  .frame { width: min(100vw, calc((100dvh - 56px) * 16 / 9)); }
+  .actions { position: static; height: 56px; }
+}
