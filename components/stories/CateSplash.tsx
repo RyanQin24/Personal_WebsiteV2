@@ -41,7 +41,7 @@ export default function CateSplash({ biosSeconds, osSeconds }: SplashProps) {
   return (
     <button
       type="button"
-      aria-label={step === 0 ? "Skip CateBIOS" : "Skip CateOS and open the terminal"}
+      aria-label={step === 0 ? "Skip CateBIOS" : "Skip CateOS and show desktop"}
       onClick={() => setStep(step + 1)}
       className={styles.splash}
     >

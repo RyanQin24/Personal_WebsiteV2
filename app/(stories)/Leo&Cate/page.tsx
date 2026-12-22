@@ -4,6 +4,12 @@ import { getLeoAndCate } from "@/lib/books/api";
 import { BASE_URL, PATH_LEO_AND_CATE } from "@/lib/constants";
 import { getOGData } from "@/lib/utils";
 import { Metadata } from "next/types";
+import { existsSync } from "node:fs";
+
+function chatbotPreview(size: "mobile" | "desktop") {
+  const path = `/images/stories/Chatbot-${size}`;
+  return existsSync(`public${path}.gif`) ? `${path}.gif` : `${path}.png`;
+}
 
 // Set either duration to 0 to skip that screen.
 const BIOS_SECONDS = 8;
@@ -32,6 +38,8 @@ export default function LeoAndCate() {
     <>
       <CateSplash biosSeconds={BIOS_SECONDS} osSeconds={OS_SECONDS} />
       <CateTerminal
+        mobile={chatbotPreview("mobile")}
+        desktop={chatbotPreview("desktop")}
         title={story.subtitle || story.title}
         output={story.content.trim()}
       />
