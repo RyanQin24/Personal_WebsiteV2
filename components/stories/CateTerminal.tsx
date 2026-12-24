@@ -52,7 +52,13 @@ function useDesktopDrag<T extends HTMLElement>() {
   return { item, dragged, handle: { onPointerDown, onPointerMove } };
 }
 
-type AppName = "Terminal" | "Chatbot";
+const previewApps = ["Chatbot", "Files"] as const;
+type AppName = "Terminal" | (typeof previewApps)[number];
+const icons = {
+  Terminal: styles.shortcut,
+  Chatbot: styles.chatbot,
+  Files: styles.files,
+};
 
 export default function CateTerminal({ title, output, mobile, desktop }: TerminalProps & {
   mobile: string;
@@ -64,16 +70,18 @@ export default function CateTerminal({ title, output, mobile, desktop }: Termina
       <DesktopApp label="Terminal" title={title} front={front} activate={setFront}>
         <TerminalContent output={output} />
       </DesktopApp>
-      <DesktopApp label="Chatbot" title="Photos.LC" front={front} activate={setFront}>
-        <picture>
-          <source media="(max-width: 639px)" srcSet={mobile} />
-          <img
-            src={desktop}
-            alt="Chatbot under development — Leo and Cate in the server room"
-            draggable={false}
-          />
-        </picture>
-      </DesktopApp>
+      {previewApps.map((label) => (
+        <DesktopApp key={label} label={label} title="Photos.LC" front={front} activate={setFront}>
+          <picture>
+            <source media="(max-width: 639px)" srcSet={mobile} />
+            <img
+              src={desktop}
+              alt={label + " under development — Leo and Cate in the server room"}
+              draggable={false}
+            />
+          </picture>
+        </DesktopApp>
+      ))}
     </div>
   );
 }
@@ -86,7 +94,7 @@ function DesktopApp({ label, title, front, activate, children }: {
   children: ReactNode;
 }) {
   const panel = useDesktopDrag<HTMLElement>();
-  const photos = label === "Chatbot";
+  const photos = label !== "Terminal";
   const [open, setOpen] = useState(false);
   const shortcut = useDesktopDrag<HTMLButtonElement>();
 
@@ -101,7 +109,7 @@ function DesktopApp({ label, title, front, activate, children }: {
         ref={shortcut.item}
         {...shortcut.handle}
         type="button"
-        className={photos ? styles.chatbot : styles.shortcut}
+        className={icons[label]}
         onClick={(event) => {
           if (event.detail !== 0 && shortcut.dragged.current) return;
           setOpen(true);

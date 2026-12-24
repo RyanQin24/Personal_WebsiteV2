@@ -50,10 +50,21 @@ main:has(> .desktop) {
   background-image: url("/images/stories/Chatbot.png");
 }
 
+.files {
+  composes: shortcut;
+  top: 15rem;
+  background-image: url("/images/stories/Files.png");
+}
+
 @media (max-width: 639px) {
   .chatbot {
     top: 1rem;
     left: 7rem;
+  }
+
+  .files {
+    top: 1rem;
+    left: 13rem;
   }
 }
 
