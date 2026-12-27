@@ -1,11 +1,12 @@
 "use client";
 
 import {
-  ChevronLeft, ChevronRight, Download, FileText, HardDrive, Heart, House,
+  ChevronLeft, ChevronRight, Download, FileText, HardDrive, House,
   Image as Picture, LayoutGrid, Link2, List, Search, X, type LucideIcon,
 } from "lucide-react";
 import Image from "next/image";
 import { useLayoutEffect, useRef, useState } from "react";
+import CateLinks from "./CateLinks";
 import styles from "./CateFiles.module.css";
 
 const shortcuts = [
@@ -20,7 +21,7 @@ const folders = ["Wallpapers", "Screenshots", "Favorites"] as const;
 type Place = (typeof shortcuts)[number]["name"] | (typeof folders)[number] | "Home" | "HD";
 type Photo = { name: string; src: string; thumbnail?: string; alt: string; crop?: string };
 type Entry = Photo | { name: string; to: Place; icon?: LucideIcon };
-type Library = Record<Place, Record<string, Entry[]>>;
+type Library = Record<Exclude<Place, "Links">, Record<string, Entry[]>>;
 
 const fiance: Photo = {
   name: "Fiancé Edition",
@@ -57,13 +58,6 @@ function library(serverRoom: string): Library {
     Favorites: { Images: [christmas, wallpaper] },
     Downloads: { Images: [fiance, wallpaper] },
     Documents: {},
-    Links: {
-      Links: [
-        { name: "Favorites", to: "Favorites", icon: Heart },
-        { name: "Wallpapers", to: "Wallpapers", icon: Link2 },
-        { name: "Pictures", to: "Pictures", icon: Picture },
-      ],
-    },
     Disks: {
       Disks: [
         { name: "CateOS", to: "Home", icon: HardDrive },
@@ -108,8 +102,9 @@ export default function CateFiles({ serverRoom }: { serverRoom: string }) {
   const searchButton = useRef<HTMLButtonElement>(null);
 
   const place = history[index];
+  const isLinks = place === "Links";
   const query = search?.trim().toLowerCase();
-  const groups = Object.entries(library(serverRoom)[place]).map(([heading, items]) => ({
+  const groups = isLinks ? [] : Object.entries(library(serverRoom)[place]).map(([heading, items]) => ({
     heading,
     items: query ? items.filter(({ name }) => name.toLowerCase().includes(query)) : items,
   }));
@@ -197,50 +192,56 @@ export default function CateFiles({ serverRoom }: { serverRoom: string }) {
             onClick={() => setSearch(search === null ? "" : null)}>
             {search === null ? <Search /> : <X />}
           </button>
-          <div className={styles.views}>
-            <button type="button" aria-label="Grid view" aria-pressed={!list} onClick={() => setList(false)}>
-              <LayoutGrid />
-            </button>
-            <button type="button" aria-label="List view" aria-pressed={list} onClick={() => setList(true)}>
-              <List />
-            </button>
-          </div>
+          {!isLinks && (
+            <div className={styles.views}>
+              <button type="button" aria-label="Grid view" aria-pressed={!list} onClick={() => setList(false)}>
+                <LayoutGrid />
+              </button>
+              <button type="button" aria-label="List view" aria-pressed={list} onClick={() => setList(true)}>
+                <List />
+              </button>
+            </div>
+          )}
         </div>
-        <div key={place} className={styles.content} data-size={size} data-list={list}>
-          {groups.map(({ heading, items }) => items.length > 0 && (
-            <section className={styles.group} key={heading}>
-              <h3>{heading}</h3>
-              <div className={styles.entries}>
-                {items.map((entry) => (
-                  <button
-                    key={entry.name}
-                    type="button"
-                    className={styles.tile}
-                    onClick={(event) => {
-                      if ("src" in entry) {
-                        lastImage.current = event.currentTarget;
-                        setPhoto(entry);
-                      } else {
-                        navigate(entry.to);
-                      }
-                    }}
-                  >
-                    <EntryIcon entry={entry} />
-                    <span>{entry.name}</span>
-                  </button>
-                ))}
-              </div>
-            </section>
-          ))}
-          {!count && <p>{query ? "No matching items" : "This folder is empty."}</p>}
-        </div>
-        <footer className={styles.status}>
-          <span aria-live="polite">{count} {count === 1 ? "item" : "items"}</span>
-          <Picture size={14} aria-hidden />
-          <input type="range" min={0} max={2} value={size} aria-label="Icon size" disabled={list}
-            onChange={(event) => setSize(event.target.valueAsNumber)} />
-          <Picture size={20} aria-hidden />
-        </footer>
+        {isLinks ? <CateLinks query={query} /> : (
+          <>
+            <div key={place} className={styles.content} data-size={size} data-list={list}>
+              {groups.map(({ heading, items }) => items.length > 0 && (
+                <section className={styles.group} key={heading}>
+                  <h3>{heading}</h3>
+                  <div className={styles.entries}>
+                    {items.map((entry) => (
+                      <button
+                        key={entry.name}
+                        type="button"
+                        className={styles.tile}
+                        onClick={(event) => {
+                          if ("src" in entry) {
+                            lastImage.current = event.currentTarget;
+                            setPhoto(entry);
+                          } else {
+                            navigate(entry.to);
+                          }
+                        }}
+                      >
+                        <EntryIcon entry={entry} />
+                        <span>{entry.name}</span>
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              ))}
+              {!count && <p>{query ? "No matching items" : "This folder is empty."}</p>}
+            </div>
+            <footer className={styles.status}>
+              <span aria-live="polite">{count} {count === 1 ? "item" : "items"}</span>
+              <Picture size={14} aria-hidden />
+              <input type="range" min={0} max={2} value={size} aria-label="Icon size" disabled={list}
+                onChange={(event) => setSize(event.target.valueAsNumber)} />
+              <Picture size={20} aria-hidden />
+            </footer>
+          </>
+        )}
       </section>
       {photo && (
         <div className={styles.viewer}>

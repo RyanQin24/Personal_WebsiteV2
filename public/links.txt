@@ -1,0 +1,7 @@
+# Add one public link per line in the order you want it displayed.
+# Use "DISPLAY NAME" - "LINK" with a full https:// or http:// address.
+# Lines starting with # are hidden from the list.
+
+"IG" - "https://www.instagram.com/powermodule/"
+"Song for Best Friend" - "https://www.youtube.com/watch?v=NNKHOxY-bEE"
+"Ferric - Technology to built one chip VRM" - "https://www.ferric.com/"

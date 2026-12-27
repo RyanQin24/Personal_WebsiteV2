@@ -246,6 +246,9 @@
   --columns: 3;
   --icon-width: 7.25em;
   padding: 1.5em 1.75em 1.25em;
+}
+
+.content, .details {
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -262,10 +265,77 @@
   --icon-width: 9em;
 }
 
-.content p {
+.content p, .details p {
   color: #a2b8ce;
   text-align: center;
   padding: 2em 0;
+}
+
+.details table {
+  width: 100%;
+  table-layout: fixed;
+  font-size: max(13px, 0.93em);
+}
+
+.details th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #101b2c;
+  color: #b8cce1;
+  font-weight: 500;
+  box-shadow: inset 0 -1px var(--line);
+}
+
+.details th:first-child {
+  width: 42%;
+  border-right: 1px solid var(--line);
+}
+
+.details th button, .details a {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  width: 100%;
+  padding: 0.75em 1em;
+}
+
+.details th button:hover, .details tbody tr:hover, .details tr:focus-within {
+  background: #1c3651;
+}
+
+.details tbody tr {
+  position: relative;
+}
+
+.details td {
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+
+.details a {
+  min-height: 44px;
+}
+
+.details a svg {
+  color: #edbc77;
+}
+
+/* Keep one keyboard stop per bookmark while making the whole row clickable. */
+.details a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.details a:focus-visible::after {
+  outline: 2px solid #88ccff;
+  outline-offset: -2px;
+}
+
+.details td + td {
+  padding: 0.75em 1em;
+  color: #a4c6e6;
 }
 
 .group + .group {
@@ -495,6 +565,18 @@
     grid-template-columns: repeat(4, 1fr) auto;
     padding: 0.5em;
     row-gap: 0.5em;
+  }
+
+  .toolbar:not(:has(.views)) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .details th button, .details a, .details td + td {
+    padding-inline: 0.5em;
+  }
+
+  .details a svg {
+    display: none;
   }
 
   .toolbar button {
