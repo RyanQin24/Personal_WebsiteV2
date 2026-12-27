@@ -52,12 +52,13 @@ function useDesktopDrag<T extends HTMLElement>() {
   return { item, dragged, handle: { onPointerDown, onPointerMove } };
 }
 
-const previewApps = ["Chatbot", "Files"] as const;
+const previewApps = ["Chatbot", "Files", "HD"] as const;
 type AppName = "Terminal" | (typeof previewApps)[number];
 const icons = {
   Terminal: styles.shortcut,
   Chatbot: styles.chatbot,
   Files: styles.files,
+  HD: styles.hd,
 };
 
 export default function CateTerminal({ title, output, mobile, desktop }: TerminalProps & {
