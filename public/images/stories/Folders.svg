@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="rim" x2="0" y2="1">
+    <stop stop-color="#ffffff"/><stop offset=".16" stop-color="#8692a2"/><stop offset=".4" stop-color="#fcffff"/><stop offset=".93" stop-color="#667180"/><stop offset="1" stop-color="#ccdae3"/>
+  </linearGradient>
+  <linearGradient id="backplate" x2="1" y2=".27">
+    <stop stop-color="#5d6877"/><stop offset=".19" stop-color="#d3dfef"/><stop offset=".32" stop-color="#f1f3fa"/><stop offset=".59" stop-color="#8b96a8"/><stop offset=".87" stop-color="#5e6772"/><stop offset="1" stop-color="#8e9aab"/>
+  </linearGradient>
+  <linearGradient id="alloy" x2="0" y2="1">
+    <stop stop-color="#f3f7ff"/><stop offset=".035" stop-color="#a5aebb"/><stop offset=".14" stop-color="#d7dde6"/><stop offset=".32" stop-color="#a8b1bb"/><stop offset=".73" stop-color="#697380"/><stop offset=".94" stop-color="#454f5e"/><stop offset="1" stop-color="#1e2732"/>
+  </linearGradient>
+  <linearGradient id="sheen" x2="1" y2="0">
+    <stop stop-color="#0b1938" stop-opacity=".28"/><stop offset=".025" stop-color="#f1f7ff" stop-opacity=".01"/><stop offset=".21" stop-color="white" stop-opacity=".2"/><stop offset=".43" stop-color="white" stop-opacity=".03"/><stop offset=".76" stop-color="#0a1530" stop-opacity=".15"/><stop offset=".97" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#061129" stop-opacity=".34"/>
+  </linearGradient>
+  <linearGradient id="ice" x2=".28" y2="1">
+    <stop stop-color="#e2ffff"/><stop offset=".25" stop-color="#62eaff"/><stop offset=".52" stop-color="#00adff"/><stop offset=".83" stop-color="#0061ff"/><stop offset="1" stop-color="#083ab8"/>
+  </linearGradient>
+  <pattern id="brush" width="53" height="4" patternUnits="userSpaceOnUse">
+    <path d="M0 .4H53M6 3H43" stroke="#edf3ff" opacity=".13" stroke-width=".7"/>
+    <path d="M0 1.9H53M13 3.7H46" stroke="#303444" opacity=".14" stroke-width=".55"/>
+  </pattern>
+  <symbol id="shell" viewBox="0 0 124 96">
+    <path d="M5 78V12Q5 4 13 4H43Q47 4 50 7L57 14Q59 16 63 16H111Q119 16 119 24V78Z" fill="url(#backplate)" stroke="url(#rim)" stroke-width="1.4"/>
+    <path d="M6 31Q8 25 14 25H111Q116 25 118 29V77H5Z" fill="#182a40"/>
+    <rect x="10" y="22.5" width="104" height="28" rx="5" fill="#e9f5ff" stroke="#79899b"/>
+    <rect x="9" y="26.5" width="106" height="24" rx="5" fill="#677589" stroke="#e9f8ff"/>
+    <rect x="3" y="29" width="118" height="62.5" rx="8" fill="#1f2836" stroke="#101823" stroke-width="1.7"/>
+    <rect x="3" y="29" width="118" height="61" rx="8" fill="url(#alloy)" stroke="url(#rim)" stroke-width="1.35"/>
+    <rect x="3.6" y="29.7" width="116.8" height="59.4" rx="7.3" fill="url(#sheen)"/>
+    <rect x="3.6" y="29.7" width="116.8" height="59.4" rx="7.3" fill="url(#brush)"/>
+    <path d="M10 30H114" stroke="#fff" stroke-width=".8"/>
+  </symbol>
+</defs>
+  <symbol id="Wallpapers" viewBox="0 0 124 96">
+    <use href="#shell"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(43,40) scale(1.6)">
+      <g id="Wallpapers-stamp"><rect x="1" y="2" width="22" height="16" rx="2.5"/><path d="M12 18v4m-5 0h10"/></g>
+      <use href="#Wallpapers-stamp" stroke="#fff" opacity=".47" stroke-width="3.8" y=".6"/>
+      <use href="#Wallpapers-stamp" stroke="#0f3357" stroke-width="3.8"/>
+      <use href="#Wallpapers-stamp" stroke="url(#ice)" stroke-width="2.6"/>
+    </g>
+  </symbol>
+  <symbol id="Screenshots" viewBox="0 0 124 96">
+    <use href="#shell"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(43,40) scale(1.6)">
+      <g id="Screenshots-stamp"><path d="M4 6.8h2.4l1.9-3H16l1.8 3H20q2.4 0 2.4 2.4v9Q22.4 21 20 21H4q-2.4 0-2.4-2.8v-9Q1.6 6.8 4 6.8Z"/><circle cx="12" cy="13.4" r="4.15"/></g>
+      <use href="#Screenshots-stamp" stroke="#fff" opacity=".47" stroke-width="3.8" y=".6"/>
+      <use href="#Screenshots-stamp" stroke="#0f3357" stroke-width="3.8"/>
+      <use href="#Screenshots-stamp" stroke="url(#ice)" stroke-width="2.6"/>
+    </g>
+  </symbol>
+  <symbol id="Favorites" viewBox="0 0 124 96">
+    <use href="#shell"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(43,40) scale(1.6)">
+      <g id="Favorites-stamp"><path d="M12 21 3.9 12.9C-2.5 6.5 6.4-1.3 12 5.6c5.6-6.9 14.5.9 8.1 7.3Z"/></g>
+      <use href="#Favorites-stamp" stroke="#fff" opacity=".47" stroke-width="3.8" y=".6"/>
+      <use href="#Favorites-stamp" stroke="#0f3357" stroke-width="3.8"/>
+      <use href="#Favorites-stamp" stroke="url(#ice)" stroke-width="2.6"/>
+    </g>
+  </symbol>
+</svg>

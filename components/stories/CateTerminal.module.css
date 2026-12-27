@@ -91,6 +91,7 @@ main:has(> .desktop) {
 }
 
 .shortcut:hover,
+.files[aria-expanded="true"],
 .shortcut:focus-visible {
   background-color: rgb(255 255 255 / 0.14);
 }
@@ -114,6 +115,59 @@ main:has(> .desktop) {
   box-shadow: 0 1.25rem 3.5rem rgb(0 0 0 / 0.18);
   color-scheme: dark;
   font-family: var(--font-sans, "Cascadia Code"), Consolas, monospace;
+}
+
+.explorer {
+  composes: terminal;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  left: max(7.5rem, 7.9%);
+  top: min(50%, 50dvh - 3.625rem);
+  translate: 0 -50%;
+  width: clamp(31.5rem, 49.3%, 51.5rem);
+  height: clamp(32.5rem, 38.1vw, 39.8125rem);
+  max-height: min(94%, 100dvh - 9rem);
+  overflow: hidden;
+  background: #080e19;
+  border-color: #424f5b;
+  box-shadow: 0 22px 65px -7px #000b, 0 4px 12px #0006;
+}
+
+.explorer .header {
+  height: clamp(2.75rem, 6.08cqw, 3.125rem);
+  padding-block: 0;
+  border-color: #2c4039;
+}
+
+.explorer .title {
+  font-size: 0.875rem;
+}
+
+@media (width > 61rem) and (height > 32rem) {
+  /* Fade the clipped edge of the wallpaper lettering until Files is moved. */
+  .desktop:has(.explorer:not([data-moved])) {
+    background-image: linear-gradient(90deg, #202024 12%, transparent 24%),
+      url("/images/stories/Desktop.png");
+  }
+}
+
+@media (max-width: 61rem), (max-height: 32rem) {
+  .explorer {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    width: min(96vw, 51.5rem);
+    height: min(92dvh, 39.8125rem);
+    max-height: 96dvh;
+  }
+}
+
+@media (max-width: 32rem) {
+  .explorer {
+    height: min(92dvh, 46rem);
+  }
 }
 
 .photos {

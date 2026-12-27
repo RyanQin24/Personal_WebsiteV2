@@ -1,8 +1,11 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { Fragment, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import styles from "./CateTerminal.module.css";
 import TerminalPrompt from "./TerminalPrompt";
+
+const CateFiles = dynamic(() => import("./CateFiles"));
 
 const statusPattern = /(\[(?:STABLE|READY|ACTIVE|RECOVERED|OK)\]|FULLY OPERATIONAL\.)/g;
 
@@ -34,6 +37,7 @@ function useDesktopDrag<T extends HTMLElement>() {
     const dx = event.clientX - start.current.x;
     const dy = event.clientY - start.current.y;
     if (!dragged.current && Math.hypot(dx, dy) < 5) return;
+    if (!dragged.current) node.dataset.moved = "";
     dragged.current = true;
 
     const desktop = getComputedStyle(node).position === "fixed"
@@ -52,37 +56,46 @@ function useDesktopDrag<T extends HTMLElement>() {
   return { item, dragged, handle: { onPointerDown, onPointerMove } };
 }
 
-const previewApps = ["Chatbot", "Files", "HD"] as const;
-type AppName = "Terminal" | (typeof previewApps)[number];
 const icons = {
   Terminal: styles.shortcut,
   Chatbot: styles.chatbot,
   Files: styles.files,
   HD: styles.hd,
 };
+type AppName = keyof typeof icons;
 
 export default function CateTerminal({ title, output, mobile, desktop }: TerminalProps & {
   mobile: string;
   desktop: string;
 }) {
   const [front, setFront] = useState<AppName>("Terminal");
+  const windowProps = { front, activate: setFront };
+
+  function preview(label: "Chatbot" | "HD") {
+    return (
+      <DesktopApp label={label} title="Photos.LC" {...windowProps}>
+        <picture>
+          <source media="(max-width: 639px)" srcSet={mobile} />
+          <img
+            src={desktop}
+            alt={label + " under development — Leo and Cate in the server room"}
+            draggable={false}
+          />
+        </picture>
+      </DesktopApp>
+    );
+  }
+
   return (
     <div className={styles.desktop}>
-      <DesktopApp label="Terminal" title={title} front={front} activate={setFront}>
+      <DesktopApp label="Terminal" title={title} {...windowProps}>
         <TerminalContent output={output} />
       </DesktopApp>
-      {previewApps.map((label) => (
-        <DesktopApp key={label} label={label} title="Photos.LC" front={front} activate={setFront}>
-          <picture>
-            <source media="(max-width: 639px)" srcSet={mobile} />
-            <img
-              src={desktop}
-              alt={label + " under development — Leo and Cate in the server room"}
-              draggable={false}
-            />
-          </picture>
-        </DesktopApp>
-      ))}
+      {preview("Chatbot")}
+      <DesktopApp label="Files" title="Files.LC" {...windowProps}>
+        <CateFiles serverRoom={desktop} />
+      </DesktopApp>
+      {preview("HD")}
     </div>
   );
 }
@@ -94,25 +107,26 @@ function DesktopApp({ label, title, front, activate, children }: {
   activate: (label: AppName) => void;
   children: ReactNode;
 }) {
-  const panel = useDesktopDrag<HTMLElement>();
-  const photos = label !== "Terminal";
+  const { item: panel, handle: dragPanel } = useDesktopDrag<HTMLElement>();
+  const { item: shortcut, handle: dragShortcut, dragged } = useDesktopDrag<HTMLButtonElement>();
+  const isTerminal = label === "Terminal";
+  const panelClass = isTerminal ? styles.terminal : label === "Files" ? styles.explorer : styles.photos;
   const [open, setOpen] = useState(false);
-  const shortcut = useDesktopDrag<HTMLButtonElement>();
 
   function close() {
     setOpen(false);
-    shortcut.item.current?.focus({ preventScroll: true });
+    shortcut.current?.focus({ preventScroll: true });
   }
 
   return (
     <>
       <button
-        ref={shortcut.item}
-        {...shortcut.handle}
+        ref={shortcut}
+        {...dragShortcut}
         type="button"
         className={icons[label]}
         onClick={(event) => {
-          if (event.detail !== 0 && shortcut.dragged.current) return;
+          if (event.detail !== 0 && dragged.current) return;
           setOpen(true);
           activate(label);
         }}
@@ -122,18 +136,21 @@ function DesktopApp({ label, title, front, activate, children }: {
       </button>
       {open && (
         <section
-          ref={panel.item}
-          className={photos ? styles.photos : styles.terminal}
+          ref={panel}
+          className={panelClass}
           aria-labelledby={label + "-title"}
+          onKeyDown={(event) => {
+            if (label === "Files" && event.key === "Escape") close();
+          }}
           style={{ zIndex: front === label ? 2 : 1 }}
           onPointerDownCapture={() => activate(label)}
           onFocus={() => activate(label)}
         >
-          <header className={styles.header} {...panel.handle}>
+          <header className={styles.header} {...dragPanel}>
             <div className={styles.lights}>
               <button
                 type="button"
-                aria-label={photos ? "Close Photos.LC" : "Close terminal"}
+                aria-label={isTerminal ? "Close terminal" : "Close " + title}
                 onPointerDown={(event) => event.stopPropagation()}
                 onClick={close}
                 autoFocus
@@ -145,7 +162,7 @@ function DesktopApp({ label, title, front, activate, children }: {
               {title}
             </h1>
             <span className={styles.session} aria-hidden="true">
-              {photos ? "" : "tty.LC"}
+              {isTerminal ? "tty.LC" : ""}
             </span>
           </header>
           {children}
