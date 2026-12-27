@@ -1,0 +1,159 @@
+.controls {
+  --inset: clamp(1rem, 5cqw, 1.75rem);
+  flex: none;
+  color: #f2f5fb;
+  background: linear-gradient(140deg, #0d1727, #080f1c 58%, #080e19);
+  font: 500 0.9375rem/1.4 "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+}
+
+.intro {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: var(--inset);
+}
+
+.intro img {
+  width: clamp(2.5rem, 11cqw, 3.5rem);
+}
+
+.intro h2 {
+  font-size: clamp(1.05rem, 4.6cqw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.intro p {
+  margin-top: 0.2rem;
+  color: #a4b6ce;
+  font-size: clamp(0.8rem, 3cqw, 0.9rem);
+  font-weight: 400;
+}
+
+.colors {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.9rem;
+  padding: 0 var(--inset) var(--inset);
+}
+
+.colors button {
+  display: grid;
+  gap: 0.65rem;
+  cursor: pointer;
+  border-radius: 0.5rem;
+}
+
+.colors button span {
+  aspect-ratio: 1.32;
+  width: 100%;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px #ffffff40, 0 2px 6px #0005;
+}
+
+.colors button:is(:hover, :focus-visible) span {
+  outline: 2px solid #94ceff;
+  outline-offset: 3px;
+}
+
+.help {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.95rem var(--inset);
+  color: #b2c5da;
+  font-size: 0.8125rem;
+  border-top: 1px solid #26354a;
+  background: #0d1623;
+}
+
+.help kbd, .hint kbd {
+  display: inline-block;
+  padding: 0.05em 0.45em;
+  border: 1px solid #526177;
+  border-radius: 0.3em;
+  color: #f2f5fb;
+  background: #1b293b;
+}
+
+@container (width < 26rem) {
+  .colors {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .colors button span {
+    aspect-ratio: 1.8;
+  }
+
+  .help {
+    font-size: 0.75rem;
+  }
+}
+
+.touch {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .keyboard {
+    display: none;
+  }
+
+  .touch {
+    display: inline;
+  }
+}
+
+body:has(.modal[open]) {
+  overflow: hidden;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  overflow: hidden;
+  background: black;
+}
+
+.screen {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  cursor: none;
+  touch-action: none;
+  user-select: none;
+  forced-color-adjust: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hint {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.8rem 1.25rem;
+  border-radius: 0.65rem;
+  background: #080f1ced;
+  color: white;
+  font: 500 0.9375rem/1.5 "Segoe UI", system-ui, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: dismiss 200ms ease-out 2.5s forwards;
+}
+
+@keyframes dismiss {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

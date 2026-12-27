@@ -92,6 +92,7 @@ main:has(> .desktop) {
 
 .shortcut:hover,
 .files[aria-expanded="true"],
+.hd[aria-expanded="true"],
 .shortcut:focus-visible {
   background-color: rgb(255 255 255 / 0.14);
 }
@@ -167,6 +168,19 @@ main:has(> .desktop) {
 @media (max-width: 32rem) {
   .explorer {
     height: min(92dvh, 46rem);
+  }
+}
+
+.display {
+  composes: explorer;
+  height: auto;
+  width: min(94vw, 36rem);
+  overflow: auto;
+}
+
+@media (width > 61rem) and (height > 32rem) {
+  .display {
+    width: clamp(28rem, 43%, 36rem);
   }
 }
 
