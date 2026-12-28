@@ -120,28 +120,40 @@ main:has(> .desktop) {
 
 .explorer {
   composes: terminal;
+  width: clamp(31.5rem, 49.3%, 51.5rem);
+  height: clamp(32.5rem, 38.1vw, 39.8125rem);
+  overflow: hidden;
+}
+
+.display {
+  composes: terminal;
+  width: clamp(28rem, 43%, 36rem);
+  height: auto;
+}
+
+.explorer,
+.display {
   container-type: inline-size;
   display: flex;
   flex-direction: column;
   left: max(7.5rem, 7.9%);
   top: min(50%, 50dvh - 3.625rem);
   translate: 0 -50%;
-  width: clamp(31.5rem, 49.3%, 51.5rem);
-  height: clamp(32.5rem, 38.1vw, 39.8125rem);
   max-height: min(94%, 100dvh - 9rem);
-  overflow: hidden;
   background: #080e19;
   border-color: #424f5b;
   box-shadow: 0 22px 65px -7px #000b, 0 4px 12px #0006;
 }
 
-.explorer .header {
+.explorer .header,
+.display .header {
   height: clamp(2.75rem, 6.08cqw, 3.125rem);
   padding-block: 0;
   border-color: #2c4039;
 }
 
-.explorer .title {
+.explorer .title,
+.display .title {
   font-size: 0.875rem;
 }
 
@@ -153,34 +165,37 @@ main:has(> .desktop) {
   }
 }
 
+/* On wide desktops there is room above the Leo & Cate wordmark. */
+@media (min-width: 80rem) and (height > 32rem) {
+  .display {
+    top: 1rem;
+    translate: none;
+  }
+}
+
 @media (max-width: 61rem), (max-height: 32rem) {
-  .explorer {
+  .explorer,
+  .display {
     position: fixed;
     left: 50%;
     top: 50%;
     translate: -50% -50%;
+    max-height: 96dvh;
+  }
+
+  .display {
+    width: min(94vw, 36rem);
+  }
+
+  .explorer {
     width: min(96vw, 51.5rem);
     height: min(92dvh, 39.8125rem);
-    max-height: 96dvh;
   }
 }
 
 @media (max-width: 32rem) {
   .explorer {
     height: min(92dvh, 46rem);
-  }
-}
-
-.display {
-  composes: explorer;
-  height: auto;
-  width: min(94vw, 36rem);
-  overflow: auto;
-}
-
-@media (width > 61rem) and (height > 32rem) {
-  .display {
-    width: clamp(28rem, 43%, 36rem);
   }
 }
 

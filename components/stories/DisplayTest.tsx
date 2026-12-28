@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import styles from "./DisplayTest.module.css";
+import TestToneButton from "./TestToneButton";
 
 const colors = [
   { name: "Red", value: "#ff0000" },
@@ -72,6 +73,7 @@ export default function DisplayTest() {
             <h2>Display Test Sequence</h2>
             <p>Select a color to start in full screen.</p>
           </div>
+          <TestToneButton display={dialog} />
         </div>
         <div className={styles.colors}>
           {colors.map(({ name, value }, i) => (
