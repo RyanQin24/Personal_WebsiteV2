@@ -1,7 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Fragment, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import {
+  Fragment, useImperativeHandle, useRef, useState, type PointerEvent, type ReactNode, type Ref,
+} from "react";
 import DisplayTest from "./DisplayTest";
 import styles from "./CateTerminal.module.css";
 import TerminalPrompt from "./TerminalPrompt";
@@ -64,12 +66,14 @@ const apps = {
   HD: { icon: styles.hd, panel: styles.display },
 };
 type AppName = keyof typeof apps;
+type AppHandle = { open: (from: HTMLButtonElement) => void };
 
 export default function CateTerminal({ title, output, mobile, desktop }: TerminalProps & {
   mobile: string;
   desktop: string;
 }) {
   const [front, setFront] = useState<AppName>("Terminal");
+  const photos = useRef<AppHandle>(null);
   const windowProps = { front, activate: setFront };
 
   return (
@@ -77,12 +81,12 @@ export default function CateTerminal({ title, output, mobile, desktop }: Termina
       <DesktopApp label="Terminal" title={title} {...windowProps}>
         <TerminalContent output={output} />
       </DesktopApp>
-      <DesktopApp label="Chatbot" title="Photos.LC" {...windowProps}>
+      <DesktopApp ref={photos} label="Chatbot" title="Photos.LC" {...windowProps}>
         <picture>
           <source media="(max-width: 639px)" srcSet={mobile} />
           <img
             src={desktop}
-            alt="Chatbot under development — Leo and Cate in the server room"
+            alt="Under development — Leo and Cate in the server room"
             draggable={false}
           />
         </picture>
@@ -91,13 +95,14 @@ export default function CateTerminal({ title, output, mobile, desktop }: Termina
         <CateFiles serverRoom={desktop} />
       </DesktopApp>
       <DesktopApp label="HD" title="HD.LC" {...windowProps}>
-        <DisplayTest />
+        <DisplayTest onOpenPhotos={(from) => photos.current?.open(from)} />
       </DesktopApp>
     </div>
   );
 }
 
-function DesktopApp({ label, title, front, activate, children }: {
+function DesktopApp({ ref, label, title, front, activate, children }: {
+  ref?: Ref<AppHandle>;
   label: AppName;
   title: string;
   front: AppName;
@@ -106,12 +111,26 @@ function DesktopApp({ label, title, front, activate, children }: {
 }) {
   const { item: panel, handle: dragPanel } = useDesktopDrag<HTMLElement>();
   const { item: shortcut, handle: dragShortcut, dragged } = useDesktopDrag<HTMLButtonElement>();
+  const opener = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
   const isTerminal = label === "Terminal";
   const [open, setOpen] = useState(false);
 
+  function openWindow(from: HTMLButtonElement) {
+    opener.current = from;
+    setOpen(true);
+    activate(label);
+    // An existing window won't mount again to receive autoFocus.
+    closeButton.current?.focus({ preventScroll: true });
+  }
+
+  useImperativeHandle(ref, () => ({ open: openWindow }));
+
   function close() {
     setOpen(false);
-    shortcut.current?.focus({ preventScroll: true });
+    const target = opener.current?.isConnected ? opener.current : shortcut.current;
+    opener.current = null;
+    target?.focus({ preventScroll: true });
   }
 
   return (
@@ -123,8 +142,7 @@ function DesktopApp({ label, title, front, activate, children }: {
         className={apps[label].icon}
         onClick={(event) => {
           if (event.detail !== 0 && dragged.current) return;
-          setOpen(true);
-          activate(label);
+          openWindow(event.currentTarget);
         }}
         aria-expanded={open}
       >
@@ -136,7 +154,7 @@ function DesktopApp({ label, title, front, activate, children }: {
           className={apps[label].panel}
           aria-labelledby={label + "-title"}
           onKeyDown={(event) => {
-            if ((label === "Files" || label === "HD") && event.key === "Escape") close();
+            if (!isTerminal && event.key === "Escape") close();
           }}
           style={{ zIndex: front === label ? 2 : 1 }}
           onPointerDownCapture={() => activate(label)}
@@ -145,6 +163,7 @@ function DesktopApp({ label, title, front, activate, children }: {
           <header className={styles.header} {...dragPanel}>
             <div className={styles.lights}>
               <button
+                ref={closeButton}
                 type="button"
                 aria-label={isTerminal ? "Close terminal" : "Close " + title}
                 onPointerDown={(event) => event.stopPropagation()}

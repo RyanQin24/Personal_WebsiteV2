@@ -8,8 +8,8 @@
 }
 
 .intro {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
   align-items: center;
   gap: 0.9rem;
   padding: var(--inset);
@@ -32,22 +32,18 @@
   font-weight: 400;
 }
 
-.intro > div {
-  flex: 1;
-}
-
 .intro [role="alert"] {
-  flex-basis: 100%;
+  grid-column: 1 / -1;
+  order: 1;
   color: #ffb9b9;
 }
 
-.tone {
+.intro button {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
   min-height: 44px;
-  padding-inline: 0.875rem;
   border-radius: 0.5rem;
   border: 1px solid #435774;
   background: #16253a;
@@ -56,15 +52,23 @@
   cursor: pointer;
 }
 
-.tone svg {
+.tone {
+  padding-inline: 0.875rem;
+}
+
+.joystick {
+  width: 44px;
+}
+
+.intro svg {
   color: #ffcf71;
 }
 
-.tone:hover {
+.intro button:hover {
   border-color: #ffcf71;
 }
 
-.tone:focus-visible {
+.intro button:focus-visible {
   outline: 2px solid #94ceff;
   outline-offset: 3px;
 }
@@ -141,11 +145,21 @@
   }
 }
 
-@container (width < 26rem) {
-  .tone {
-    flex-basis: 100%;
+@container (width < 33rem) {
+  .intro {
+    grid-template-columns: auto 1fr auto;
   }
 
+  .intro > div {
+    grid-column: 2 / -1;
+  }
+
+  .tone {
+    grid-column: 1 / -2;
+  }
+}
+
+@container (width < 26rem) {
   .colors {
     grid-template-columns: repeat(2, 1fr);
   }

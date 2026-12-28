@@ -1,5 +1,6 @@
 "use client";
 
+import { Joystick } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import styles from "./DisplayTest.module.css";
@@ -12,7 +13,9 @@ const colors = [
   { name: "White", value: "#ffffff" },
 ];
 
-export default function DisplayTest() {
+export default function DisplayTest({ onOpenPhotos }: {
+  onOpenPhotos: (from: HTMLButtonElement) => void;
+}) {
   const [index, setIndex] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
   const screen = useRef<HTMLButtonElement>(null);
@@ -74,6 +77,15 @@ export default function DisplayTest() {
             <p>Select a color to start in full screen.</p>
           </div>
           <TestToneButton display={dialog} />
+          <button
+            type="button"
+            className={styles.joystick}
+            title="Games"
+            aria-label="Games"
+            onClick={(event) => onOpenPhotos(event.currentTarget)}
+          >
+            <Joystick aria-hidden />
+          </button>
         </div>
         <div className={styles.colors}>
           {colors.map(({ name, value }, i) => (

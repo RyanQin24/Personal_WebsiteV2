@@ -131,15 +131,27 @@ main:has(> .desktop) {
   height: auto;
 }
 
+.photos {
+  composes: terminal;
+  width: 76%;
+  height: auto;
+  background: #050913;
+}
+
+.photos,
+.explorer,
+.display {
+  display: flex;
+  flex-direction: column;
+  top: min(50%, 50dvh - 3.625rem);
+  max-height: min(94%, 100dvh - 9rem);
+}
+
 .explorer,
 .display {
   container-type: inline-size;
-  display: flex;
-  flex-direction: column;
   left: max(7.5rem, 7.9%);
-  top: min(50%, 50dvh - 3.625rem);
   translate: 0 -50%;
-  max-height: min(94%, 100dvh - 9rem);
   background: #080e19;
   border-color: #424f5b;
   box-shadow: 0 22px 65px -7px #000b, 0 4px 12px #0006;
@@ -174,6 +186,7 @@ main:has(> .desktop) {
 }
 
 @media (max-width: 61rem), (max-height: 32rem) {
+  .photos,
   .explorer,
   .display {
     position: fixed;
@@ -199,16 +212,6 @@ main:has(> .desktop) {
   }
 }
 
-.photos {
-  composes: terminal;
-  display: flex;
-  flex-direction: column;
-  width: 76%;
-  height: auto;
-  max-height: 98%;
-  background: #050913;
-}
-
 .photos picture {
   display: block;
   min-height: 0;
@@ -223,9 +226,7 @@ main:has(> .desktop) {
 
 @media (max-width: 639px) {
   .photos {
-    position: fixed;
     width: min(92vw, 39dvh);
-    max-height: 96dvh;
   }
 
   .photos picture {
@@ -260,6 +261,12 @@ main:has(> .desktop) {
   height: 1.75rem;
   margin: -0.5rem;
   cursor: pointer;
+}
+
+.lights button:focus-visible {
+  border-radius: 50%;
+  outline: 2px solid #94ceff;
+  outline-offset: -4px;
 }
 
 .lights button::before {
