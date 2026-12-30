@@ -2,9 +2,11 @@ import type { Project } from "@/components/projects/types";
 import { PATH_BREADBOARD_CPU } from "@/lib/constants";
 
 // Edit, add, remove, or reorder project rows here. See docs/projects.md.
+// Set selected to true to feature a project. View All includes every entry.
 export const projects: Project[] = [
   {
     "slug": "takeone",
+    "selected": true,
     "title": "TakeOne — Finalist at Hack the North 2026",
     "summary": "An AI-powered robotic film studio designed to turn a shot idea into real-world camera movement.",
     "image": {
@@ -33,6 +35,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "verilog-ai-processor",
+    "selected": true,
     "title": "Verilog AI processor",
     "summary": "Developing a 64-bit RISC-V processor with a five-stage CPU pipeline and a custom TPU for matrix computations.",
     "image": {
@@ -55,6 +58,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "breadboard-cpu",
+    "selected": true,
     "title": "Breadboard CPU",
     "detailsHref": PATH_BREADBOARD_CPU,
     "summary": "A 4-bit CPU built from discrete logic gates, with jump instructions, to explore how a processor works.",
@@ -84,6 +88,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "fpga-clock",
+    "selected": true,
     "title": "FPGA Clock",
     "summary": "A 24-hour digital clock implemented on an FPGA, with a VGA-rendered display.",
     "image": {
@@ -106,6 +111,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "autodump",
+    "selected": true,
     "title": "AutoDump — 3rd Place Overall at MakeCU Hackathon",
     "summary": "An autonomous trash rover that finds a bin with OpenCV, empties itself, and returns using ArUco markers. A Raspberry Pi runs vision while Arduinos handle I/O.",
     "image": {
@@ -135,6 +141,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "competition-rc",
+    "selected": true,
     "title": "Competition RC — Top Qualified Finalist at Formula Null Hackathon",
     "summary": "An RC car powered by airsoft motors and custom MOSFET/relay H-bridges, achieving a 17-second lap against a 25-second average.",
     "image": {
@@ -157,6 +164,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "biotron",
+    "selected": true,
     "title": "BioTron — Best Hardware Hacks at JamHacks 8",
     "summary": "An IP-based modular watering system with an AI-assisted Android app and plug-and-play sensor and pump modules.",
     "image": {

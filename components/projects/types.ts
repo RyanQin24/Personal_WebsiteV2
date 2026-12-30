@@ -8,6 +8,8 @@ export type ProjectLink = {
 export type Project = {
   /** Unique row identifier: lowercase letters, numbers, and hyphens. */
   slug: string;
+  /** Show this project in Selected Projects and star it in the full list. */
+  selected?: boolean;
   /** Full heading, including any hackathon name and award. */
   title: string;
   /** Optional real detail-page URL. When provided, the title links to that page. */

@@ -1,5 +1,4 @@
-import ProjectCard from "@/components/projects/ProjectCard";
-import styles from "@/components/projects/Projects.module.css";
+import ProjectList from "@/components/projects/ProjectList";
 import { BASE_URL, META_DESCRIPTION_PROJECTS, PATH_PROJECTS } from "@/lib/constants";
 import { getOGData } from "@/lib/utils";
 import type { Metadata } from "next";
@@ -17,14 +16,5 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
-  return (
-    <div className={styles.page}>
-      <h1 className={styles.heading}>Selected Projects</h1>
-      <div className={styles.list} aria-label="Projects">
-        {projects.map((project, index) => (
-          <ProjectCard key={project.slug} project={project} priority={index === 0} />
-        ))}
-      </div>
-    </div>
-  );
+  return <ProjectList projects={projects} />;
 }

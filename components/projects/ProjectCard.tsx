@@ -40,12 +40,23 @@ function ProjectTechnologies({ technologies }: { technologies: string[] }) {
   );
 }
 
-export default function ProjectCard({ project, priority = false }: { project: Project; priority?: boolean }) {
+export default function ProjectCard({ project, priority = false, starred = false }: {
+  project: Project;
+  priority?: boolean;
+  starred?: boolean;
+}) {
+  const titleId = `project-${project.slug}`;
   return (
-    <article className={styles.card} aria-labelledby={`project-${project.slug}`}>
+    <article className={styles.card} aria-labelledby={titleId}>
       <ProjectImage image={project.image} priority={priority} />
       <div className={styles.cardBody}>
-        <h2 id={`project-${project.slug}`} className={styles.cardTitle}>
+        <h2 id={titleId} className={styles.cardTitle}>
+          {starred && (
+            <>
+              <span aria-hidden="true" className={styles.star}>★</span>
+              <span className="sr-only">Selected project, </span>
+            </>
+          )}
           {project.detailsHref ? (
             <Link href={project.detailsHref} className={styles.titleLink}>{project.title}</Link>
           ) : project.title}

@@ -44,8 +44,19 @@
   color: hsl(var(--foreground));
 }
 
+.headingRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 32px;
+  margin-bottom: var(--projects-heading-gap);
+}
+
 .heading {
-  margin: 0 0 var(--projects-heading-gap);
+  margin: 0;
+  outline: none;
   font-size: var(--projects-heading-size);
   font-weight: 600;
   letter-spacing: -0.035em;
@@ -55,6 +66,27 @@
 .list {
   display: flex;
   flex-direction: column;
+}
+
+.viewAll {
+  display: flex;
+  margin: var(--project-row-padding) auto 0;
+  min-height: 40px;
+  padding-inline: 20px;
+  cursor: pointer;
+}
+
+/* On desktop the star sits in the gap between the image and the title. */
+.star {
+  position: absolute;
+  inset-inline-end: calc(100% + 5px);
+  font-size: 16px;
+  line-height: 1.55;
+  color: #a66a00;
+}
+
+:global(.dark) .star {
+  color: #f6c454;
 }
 
 .card {
@@ -105,6 +137,7 @@
 }
 
 .cardTitle {
+  position: relative;
   max-width: 100%;
   margin: 0;
   color: hsl(var(--foreground));
@@ -201,6 +234,17 @@
   .card {
     grid-template-columns: minmax(0, 1fr);
     row-gap: var(--project-mobile-gap);
+  }
+
+  .cardTitle {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .star {
+    position: static;
+    flex: none;
   }
 
   .cardFooter {

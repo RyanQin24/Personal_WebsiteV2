@@ -33,6 +33,16 @@ paper links are generated automatically. The layout follows the website's theme.
 The current list contains TakeOne, Verilog AI processor, Breadboard CPU,
 FPGA Clock, AutoDump, Competition RC, and BioTron, in that order.
 
+## Choose selected projects
+
+In `app/(projects)/projects/content.ts`, set `"selected": true` to show a project
+on the main list. **View All** switches the page to **Projects** and shows
+every entry in file order. A ★ appears before each selected title in that
+view only. **View Selected** beside the heading returns to the shorter list.
+
+Set `"selected": false` or omit the field to keep an entry in **View All** only.
+Use the boolean values `true` and `false` without quotation marks.
+
 ## Change an existing project
 
 Open `app/(projects)/projects/content.ts` and find its object in `projects`.
@@ -40,6 +50,7 @@ Open `app/(projects)/projects/content.ts` and find its object in `projects`.
 | Field | What to edit |
 | --- | --- |
 | `slug` | Unique internal row ID, such as `takeone`. It does not create a detail-page URL. Use lowercase letters, numbers, and hyphens. |
+| `selected` | Optional boolean. Set to `true` to feature this project. |
 | `title` | Full visible heading, including any award and hackathon. For example, `TakeOne — Finalist at Hack the North 2026`. |
 | `detailsHref` | Optional existing detail-page URL. This makes just that project's title clickable without an underline. Setting it does not create a page. |
 | `summary` | A short description of what you built. One or two sentences work well. |
@@ -51,7 +62,7 @@ Open `app/(projects)/projects/content.ts` and find its object in `projects`.
 | `technologies` | Skill labels, for example `["FPGA", "Verilog", "Vivado"]`. |
 | `links` | Optional list of `{ label, href }` entries. Their order controls the link order. |
 
-These are plain text strings, not HTML or Markdown. Quotes and commas must remain
+Text fields use plain strings. Quotes and commas must remain
 valid TypeScript. If a string contains a double quote, escape it as `\"` or use
 single quotes around that string.
 
@@ -231,6 +242,7 @@ text and image before publishing:
 ```ts
 {
   slug: "my-new-project",
+  selected: false,
   title: "My New Project — Award at Event",
   summary: "Describe what you built and what it does.",
   image: {
@@ -278,12 +290,13 @@ are not created from the array; project links go to the URLs you supply.
 | File | Purpose |
 | --- | --- |
 | `app/(projects)/projects/content.ts` | All current project data and order. |
-| `app/(projects)/projects/page.tsx` | Page heading and metadata. |
+| `app/(projects)/projects/page.tsx` | Page data and metadata. |
 | `app/(projects)/projects/breadboard-cpu/page.tsx` | Breadboard CPU Markdown rendering and page metadata. |
 | `content/projects/breadboard-cpu.md` | Breadboard CPU article text. |
 | `components/projects/ProjectReadme.module.css` | Responsive article, diagram, and code-block styles. |
 | `app/(projects)/layout.tsx` | Uses the site's wide container for this route. |
 | `components/projects/ProjectCard.tsx` | Row markup, image window, and skill tags. |
+| `components/projects/ProjectList.tsx` | Page heading, list filtering, and view buttons. |
 | `components/projects/ProjectLinks.tsx` | Labelled resource links and arrow icons. |
 | `components/projects/Projects.module.css` | All row, font, image, spacing, and theme styling. |
 | `components/projects/types.ts` | TypeScript data fields. |
