@@ -6,11 +6,16 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./DisplayTest.module.css";
 import TestToneButton from "./TestToneButton";
 
-const colors = [
-  { name: "Red", value: "#ff0000" },
-  { name: "Green", value: "#00ff00" },
-  { name: "Blue", value: "#0000ff" },
-  { name: "White", value: "#ffffff" },
+const patterns = [
+  { name: "Red", background: "#ff0000" },
+  { name: "Green", background: "#00ff00" },
+  { name: "Blue", background: "#0000ff" },
+  { name: "White", background: "#ffffff" },
+  {
+    name: "SMPTE Color Bars",
+    label: "SMPTE",
+    background: "url('/images/stories/SMPTE.svg') center / 100% 100% no-repeat",
+  },
 ];
 
 export default function DisplayTest({ onOpenPhotos }: {
@@ -21,8 +26,8 @@ export default function DisplayTest({ onOpenPhotos }: {
   const screen = useRef<HTMLButtonElement>(null);
   const pendingTap = useRef<number | null>(null);
 
-  function start(color: number) {
-    setIndex(color);
+  function start(patternIndex: number) {
+    setIndex(patternIndex);
     dialog.current?.showModal();
     // The modal still fills the viewport if native fullscreen is unavailable.
     screen.current?.requestFullscreen?.({ navigationUI: "hide" }).catch(() => {});
@@ -50,7 +55,7 @@ export default function DisplayTest({ onOpenPhotos }: {
   }, []);
 
   function step(direction: number) {
-    setIndex((current) => (current + direction + colors.length) % colors.length);
+    setIndex((current) => (current + direction + patterns.length) % patterns.length);
   }
 
   function advance() {
@@ -59,7 +64,7 @@ export default function DisplayTest({ onOpenPhotos }: {
     } else if (pendingTap.current !== null) {
       exit();
     } else {
-      // Wait for a possible second tap so exiting never flashes another color.
+      // Wait for a possible second tap so exiting never flashes another pattern.
       pendingTap.current = window.setTimeout(() => {
         pendingTap.current = null;
         step(1);
@@ -74,7 +79,7 @@ export default function DisplayTest({ onOpenPhotos }: {
           <Image src="/images/stories/HD.png" alt="" width={56} height={56} unoptimized draggable={false} />
           <div>
             <h2>Display Test Sequence</h2>
-            <p>Select a color to start in full screen.</p>
+            <p>Select a pattern to start in full screen.</p>
           </div>
           <TestToneButton display={dialog} />
           <button
@@ -87,18 +92,18 @@ export default function DisplayTest({ onOpenPhotos }: {
             <Joystick aria-hidden />
           </button>
         </div>
-        <div className={styles.colors}>
-          {colors.map(({ name, value }, i) => (
-            <button key={name} type="button" onClick={() => start(i)}>
-              <span style={{ backgroundColor: value }} />
-              {name}
+        <div className={styles.patterns}>
+          {patterns.map(({ name, label, background }, i) => (
+            <button key={name} type="button" aria-label={name} title={name} onClick={() => start(i)}>
+              <span style={{ background }} />
+              {label ?? name}
             </button>
           ))}
         </div>
         <footer className={styles.help}>
-          <span className={styles.keyboard}>Click or use <kbd>←</kbd> <kbd>→</kbd> to change color</span>
+          <span className={styles.keyboard}>Click or use <kbd>←</kbd> <kbd>→</kbd> to change pattern</span>
           <span className={styles.keyboard}><kbd>Esc</kbd> or <kbd>F11</kbd> to exit</span>
-          <span className={styles.touch}>Tap to change color</span>
+          <span className={styles.touch}>Tap to change pattern</span>
           <span className={styles.touch}>Double-tap to exit</span>
         </footer>
       </div>
@@ -129,8 +134,8 @@ export default function DisplayTest({ onOpenPhotos }: {
           type="button"
           ref={screen}
           className={styles.screen}
-          style={{ backgroundColor: colors[index].value }}
-          aria-label={colors[index].name + " screen. Next color"}
+          style={{ background: patterns[index].background }}
+          aria-label={patterns[index].name + " screen. Next pattern"}
           onClick={advance}
         >
           <span className={styles.hint}>

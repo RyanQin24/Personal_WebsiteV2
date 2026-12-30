@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 12" preserveAspectRatio="none" shape-rendering="crispEdges">
+  <title>SMPTE 75% color bars</title>
+  <!-- EG 1 layout in screen RGB. The black pedestal keeps all three PLUGE steps visible. -->
+  <rect width="84" height="12" fill="#131313"/>
+  <rect width="12" height="8" fill="#bfbfbf"/>
+  <rect x="12" width="12" height="8" fill="#bfbf00"/>
+  <rect x="24" width="12" height="8" fill="#00bfbf"/>
+  <rect x="36" width="12" height="8" fill="#00bf00"/>
+  <rect x="48" width="12" height="8" fill="#bf00bf"/>
+  <rect x="60" width="12" height="8" fill="#bf0000"/>
+  <rect x="72" width="12" height="8" fill="#0000bf"/>
+
+  <rect y="8" width="12" height="1" fill="#0000bf"/>
+  <rect x="24" y="8" width="12" height="1" fill="#bf00bf"/>
+  <rect x="48" y="8" width="12" height="1" fill="#00bfbf"/>
+  <rect x="72" y="8" width="12" height="1" fill="#bfbfbf"/>
+
+  <rect y="9" width="15" height="3" fill="#003f69"/>
+  <rect x="15" y="9" width="15" height="3" fill="#fff"/>
+  <rect x="30" y="9" width="15" height="3" fill="#410077"/>
+  <rect x="60" y="9" width="4" height="3" fill="#090909"/>
+  <rect x="68" y="9" width="4" height="3" fill="#1d1d1d"/>
+</svg>
