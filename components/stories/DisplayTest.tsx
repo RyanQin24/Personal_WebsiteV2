@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import styles from "./DisplayTest.module.css";
 import TestToneButton from "./TestToneButton";
+import WhiteNoise from "./WhiteNoise";
 
 const patterns = [
   { name: "Red", background: "#ff0000" },
@@ -16,12 +17,14 @@ const patterns = [
     label: "SMPTE",
     background: "url('/images/stories/SMPTE.svg') center / 100% 100% no-repeat",
   },
+  { name: "White Noise", label: "Noise", background: "#808080", noise: true },
 ];
 
 export default function DisplayTest({ onOpenPhotos }: {
   onOpenPhotos: (from: HTMLButtonElement) => void;
 }) {
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState<number | null>(null);
+  const pattern = index === null ? null : patterns[index];
   const dialog = useRef<HTMLDialogElement>(null);
   const screen = useRef<HTMLButtonElement>(null);
   const pendingTap = useRef<number | null>(null);
@@ -55,7 +58,9 @@ export default function DisplayTest({ onOpenPhotos }: {
   }, []);
 
   function step(direction: number) {
-    setIndex((current) => (current + direction + patterns.length) % patterns.length);
+    setIndex((current) =>
+      current === null ? null : (current + direction + patterns.length) % patterns.length,
+    );
   }
 
   function advance() {
@@ -93,9 +98,9 @@ export default function DisplayTest({ onOpenPhotos }: {
           </button>
         </div>
         <div className={styles.patterns}>
-          {patterns.map(({ name, label, background }, i) => (
+          {patterns.map(({ name, label, background, noise }, i) => (
             <button key={name} type="button" aria-label={name} title={name} onClick={() => start(i)}>
-              <span style={{ background }} />
+              <span style={{ background }}>{noise && <WhiteNoise />}</span>
               {label ?? name}
             </button>
           ))}
@@ -112,6 +117,7 @@ export default function DisplayTest({ onOpenPhotos }: {
         ref={dialog}
         aria-label="Display Test Sequence"
         onClose={() => {
+          setIndex(null);
           if (pendingTap.current !== null) window.clearTimeout(pendingTap.current);
           pendingTap.current = null;
         }}
@@ -134,10 +140,11 @@ export default function DisplayTest({ onOpenPhotos }: {
           type="button"
           ref={screen}
           className={styles.screen}
-          style={{ background: patterns[index].background }}
-          aria-label={patterns[index].name + " screen. Next pattern"}
+          style={{ background: pattern?.background }}
+          aria-label={pattern ? pattern.name + " screen. Next pattern" : undefined}
           onClick={advance}
         >
+          {pattern?.noise && <WhiteNoise live />}
           <span className={styles.hint}>
             <span className={styles.keyboard}>Press <kbd>Esc</kbd> or <kbd>F11</kbd> to exit</span>
             <span className={styles.touch}>Double-tap to exit</span>
