@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { flushSync } from "react-dom";
 import styles from "./CateTerminal.module.css";
-import ChristmasScene from "./ChristmasScene";
+import NewYearScene from "./NewYearScene";
+
+const newYearCommands = new Set(["newyear.lc", "christmas.lc"]);
 
 // Add commands and their responses here. Use lowercase command names.
 const commandResponses: Record<string, string> = {
-  "christmas.lc": "Christmas.LC — Merry Christmas!",
   help: "Appropriate Commands: \n - help: Displays this help message.\n AUTHOR Commands \n - about: Displays information about the author.\n - contact: Displays contact information. \n Entertainment Commands \n - leo: Displays how Leo hits on her Fiancé and how Cate Responds.",
   about: "Author's Name: Ryan Qin \n Author's Background: Power Electronics, High Speed I/O, Embedded systems \n Author's E-Passion: Power and RF electronics Author's Sub-Passion: RC Cars, Country Music, Outdoor Activities, and Graphics Design",
   contact: "Email: ryanqin@example.com \n LinkedIn: linkedin.com/in/ryanqin \n GitHub: github.com/ryanqin",
@@ -19,6 +19,9 @@ const commandError =
 
 function getCommandResponse(command: string) {
   const name = command.trim().toLowerCase();
+  if (newYearCommands.has(name)) {
+    return { text: "NewYear.LC — Happy New Year!", isError: false };
+  }
   const isKnownCommand = Object.hasOwn(commandResponses, name);
 
   return {
@@ -28,7 +31,7 @@ function getCommandResponse(command: string) {
 }
 
 export default function TerminalPrompt() {
-  const [showChristmas, setShowChristmas] = useState(false);
+  const [showNewYear, setShowNewYear] = useState(false);
   const [command, setCommand] = useState("");
   const [history, setHistory] = useState<string[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -46,10 +49,9 @@ export default function TerminalPrompt() {
 
     setHistory((previous) => [...previous, command]);
     setCommand("");
-    if (command.trim().toLowerCase() === "christmas.lc") {
+    if (newYearCommands.has(command.trim().toLowerCase())) {
       inputRef.current?.blur();
-      // Mount and start audio within the user's submit gesture.
-      flushSync(() => setShowChristmas(true));
+      setShowNewYear(true);
       return;
     }
     inputRef.current?.focus({ preventScroll: true });
@@ -57,9 +59,9 @@ export default function TerminalPrompt() {
 
   return (
     <div className={styles.interaction}>
-      {showChristmas && (
-        <ChristmasScene onExit={() => {
-          setShowChristmas(false);
+      {showNewYear && (
+        <NewYearScene onExit={() => {
+          setShowNewYear(false);
           inputRef.current?.focus({ preventScroll: true });
         }} />
       )}

@@ -7,6 +7,7 @@ import {
 import Image from "next/image";
 import { useLayoutEffect, useRef, useState } from "react";
 import CateLinks from "./CateLinks";
+import { newYearPhoto, NewYearPicture } from "./NewYearScene";
 import styles from "./CateFiles.module.css";
 
 const shortcuts = [
@@ -29,12 +30,6 @@ const fiance: Photo = {
   alt: "Cate Fiancé Edition startup screen with Leo carrying Cate through the city",
   crop: styles.fiance,
 };
-const christmas: Photo = {
-  name: "Christmas",
-  src: "/images/stories/Christmas.gif",
-  thumbnail: "/images/stories/Christmas-preview.webp",
-  alt: "Leo and Cate beside a Christmas tree and fireplace",
-};
 const wallpaper: Photo = {
   name: "Leo & Cate",
   src: "/images/stories/Desktop.png",
@@ -52,10 +47,10 @@ function library(serverRoom: string): Library {
   const albums = folders.map((name) => ({ name, to: name }));
   return {
     Home: { Shortcuts: shortcuts.map((item) => ({ ...item, to: item.name })) },
-    Pictures: { Folders: albums, Images: [fiance, christmas, server] },
+    Pictures: { Folders: albums, Images: [fiance, newYearPhoto, server] },
     Wallpapers: { Images: [wallpaper] },
     Screenshots: { Images: [fiance, server] },
-    Favorites: { Images: [christmas, wallpaper] },
+    Favorites: { Images: [newYearPhoto, wallpaper] },
     Downloads: { Images: [fiance, wallpaper] },
     Documents: {},
     Disks: {
@@ -251,8 +246,12 @@ export default function CateFiles({ serverRoom }: { serverRoom: string }) {
             </button>
             {photo.name}
           </div>
-          <Image unoptimized width={1920} height={1080} src={photo.src}
-            alt={photo.alt} draggable={false} />
+          {photo === newYearPhoto ? (
+            <NewYearPicture />
+          ) : (
+            <Image unoptimized width={1920} height={1080} src={photo.src}
+              alt={photo.alt} draggable={false} />
+          )}
         </div>
       )}
     </div>

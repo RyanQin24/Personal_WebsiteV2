@@ -13,4 +13,4 @@ listLogo:
 tags: ["story", "Leo & Cate", "CateOS", "cyberpunk"]
 ---
 
-🎄🎁 Pro tip: try to run Christmas.LC for Chirstmas Easter Egg. ❄️⛄
+🕛 Run NewYear.LC in Cate’s terminal for a New Year’s surprise.

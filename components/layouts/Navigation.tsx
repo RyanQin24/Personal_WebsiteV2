@@ -13,13 +13,13 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Button } from "../ui/button";
 import { ThemeToggle } from "../atoms/ThemeToggle";
 import NavButton from "../common/links/NavButton";
-import ChristmasScene from "../stories/ChristmasScene";
+import NewYearScene from "../stories/NewYearScene";
 import styles from "./Navigation.module.css";
 
 export default function Navigation() {
   const pathname = usePathname().replace(/\/$/, "") || PATH_HOME;
   const [menuOpen, setMenuOpen] = useState(false);
-  const [christmasOpen, setChristmasOpen] = useState(false);
+  const [newYearOpen, setNewYearOpen] = useState(false);
   const menuId = useId();
   const navigationRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -127,18 +127,18 @@ export default function Navigation() {
           variant="ghost"
           size="icon"
           className="cursor-pointer"
-          aria-label="Open Christmas mode"
+          aria-label="Open New Year mode"
           aria-haspopup="dialog"
           onClick={() => {
             closeMenu();
-            setChristmasOpen(true);
+            setNewYearOpen(true);
           }}
         >
-          <span aria-hidden="true" className="text-base">🎄</span>
+          <span aria-hidden="true" className="text-base">🕛</span>
         </Button>
         <ThemeToggle />
       </div>
-      {christmasOpen && <ChristmasScene onExit={() => setChristmasOpen(false)} />}
+      {newYearOpen && <NewYearScene onExit={() => setNewYearOpen(false)} />}
     </nav>
   );
 }
