@@ -1,0 +1,172 @@
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/reference-experience/inter-latin-variable.woff2") format("woff2");
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 373px;
+  min-height: 236px;
+  padding-block: 20px;
+  background: radial-gradient(ellipse at center, #0b2244, transparent 65%),
+    linear-gradient(132deg, #0d1929, #080f1c 70%);
+  font: 500 14px/20px "Inter Variable", "Segoe UI", sans-serif;
+}
+
+.brand {
+  flex: none;
+  width: 211px;
+  height: auto;
+  filter: drop-shadow(0 2px 2px #030612cc);
+}
+
+.meter {
+  width: 100%;
+  height: 152px;
+  min-height: 54px;
+  margin-top: 10px;
+  filter: drop-shadow(0 0 5px #52c9ff7a);
+}
+
+.meter g {
+  transform-origin: 50% 70px;
+  transform: scaleY(0.67);
+}
+
+.meter[data-active="true"] g {
+  transform: scaleY(1);
+}
+
+/* Simulate the quick attack and slower decay of a voice level meter. */
+@media (prefers-reduced-motion: no-preference) {
+  .meter[data-active="true"] g {
+    animation: level 2.6s ease-in-out infinite;
+  }
+
+  .meter[data-active="true"] g:last-child {
+    animation-delay: -0.12s;
+    animation-duration: 3.1s;
+  }
+}
+
+@keyframes level {
+  0%, 100% { transform: scaleY(0.36); }
+  5%, 43% { transform: scaleY(0.95); }
+  18%, 55% { transform: scaleY(0.56); }
+  23%, 78% { transform: scaleY(0.83); }
+  38%, 73% { transform: scaleY(0.22); }
+  59% { transform: scaleY(1); }
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 27px;
+  color: #ff686e;
+  letter-spacing: 0.01em;
+}
+
+.status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 9px #ff4444ae;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  padding-inline: 12px;
+}
+
+.controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 13px;
+  border: 1px solid #405776;
+  background: linear-gradient(170deg, #1c2d45, #132034);
+  box-shadow: 0 3px 6px #0002, inset 0 1px 1px #ffffff0c;
+  color: #e1eefd;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.controls .action {
+  flex-shrink: 1;
+  gap: 10px;
+  width: 168px;
+  height: 52px;
+  border-color: #5ea2ff;
+  background: linear-gradient(170deg, #378dff, #135fe2);
+  box-shadow: 0 5px 21px #1065de3d, inset 0 1px 1px #ffffff33;
+  color: white;
+  font: 600 16px/1 "Inter Variable", "Segoe UI", sans-serif;
+  letter-spacing: -0.017em;
+}
+
+.controls button[aria-pressed="true"] {
+  color: #ff898d;
+  border-color: #a24c5a;
+  background: #311d2b;
+}
+
+.controls button:hover {
+  filter: brightness(1.15);
+}
+
+.controls button:active {
+  filter: brightness(0.9);
+}
+
+.controls button:focus-visible {
+  outline: 2px solid #94ceff;
+  outline-offset: 4px;
+}
+
+@container (width < 28rem) {
+  .chat {
+    height: 403px;
+  }
+
+  .brand {
+    width: 194px;
+  }
+
+  .meter {
+    margin-top: 16px;
+  }
+
+  .status {
+    margin-bottom: 34px;
+  }
+
+  .controls {
+    gap: 13px;
+  }
+
+  .controls button {
+    width: 48px;
+    height: 48px;
+  }
+
+  .controls .action {
+    width: 148px;
+    height: 50px;
+  }
+}

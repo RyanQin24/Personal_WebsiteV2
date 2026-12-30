@@ -8,6 +8,7 @@ import DisplayTest from "./DisplayTest";
 import styles from "./CateTerminal.module.css";
 import TerminalPrompt from "./TerminalPrompt";
 
+const CateChat = dynamic(() => import("./CateChat"));
 const CateFiles = dynamic(() => import("./CateFiles"));
 
 const statusPattern = /(\[(?:STABLE|READY|ACTIVE|RECOVERED|OK)\]|FULLY OPERATIONAL\.)/g;
@@ -61,7 +62,8 @@ function useDesktopDrag<T extends HTMLElement>() {
 
 const apps = {
   Terminal: { icon: styles.shortcut, panel: styles.terminal },
-  Chatbot: { icon: styles.chatbot, panel: styles.photos },
+  Chatbot: { icon: styles.chatbot, panel: styles.chat },
+  Photos: { icon: null, panel: styles.photos },
   Files: { icon: styles.files, panel: styles.explorer },
   HD: { icon: styles.hd, panel: styles.display },
 };
@@ -81,7 +83,10 @@ export default function CateTerminal({ title, output, mobile, desktop }: Termina
       <DesktopApp label="Terminal" title={title} {...windowProps}>
         <TerminalContent output={output} />
       </DesktopApp>
-      <DesktopApp ref={photos} label="Chatbot" title="Photos.LC" {...windowProps}>
+      <DesktopApp label="Chatbot" title="Chat.LC" {...windowProps}>
+        <CateChat />
+      </DesktopApp>
+      <DesktopApp ref={photos} label="Photos" title="Photos.LC" {...windowProps}>
         <picture>
           <source media="(max-width: 639px)" srcSet={mobile} />
           <img
@@ -114,6 +119,7 @@ function DesktopApp({ ref, label, title, front, activate, children }: {
   const opener = useRef<HTMLButtonElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const isTerminal = label === "Terminal";
+  const icon = apps[label].icon;
   const [open, setOpen] = useState(false);
 
   function openWindow(from: HTMLButtonElement) {
@@ -135,19 +141,21 @@ function DesktopApp({ ref, label, title, front, activate, children }: {
 
   return (
     <>
-      <button
-        ref={shortcut}
-        {...dragShortcut}
-        type="button"
-        className={apps[label].icon}
-        onClick={(event) => {
-          if (event.detail !== 0 && dragged.current) return;
-          openWindow(event.currentTarget);
-        }}
-        aria-expanded={open}
-      >
-        {label}
-      </button>
+      {icon && (
+        <button
+          ref={shortcut}
+          {...dragShortcut}
+          type="button"
+          className={icon}
+          onClick={(event) => {
+            if (event.detail !== 0 && dragged.current) return;
+            openWindow(event.currentTarget);
+          }}
+          aria-expanded={open}
+        >
+          {label}
+        </button>
+      )}
       {open && (
         <section
           ref={panel}

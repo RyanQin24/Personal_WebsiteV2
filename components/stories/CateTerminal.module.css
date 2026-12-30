@@ -11,12 +11,13 @@ main:has(> .desktop) {
 }
 
 .desktop {
+  --wallpaper: url("/images/stories/Desktop.png");
   position: relative;
   flex: none;
   align-self: center;
   width: calc(100% + 2 * var(--side-padding));
   aspect-ratio: 1672 / 941;
-  background: #202024 url("/images/stories/Desktop.png") center / 100% auto no-repeat;
+  background: #202024 var(--wallpaper) center / 100% auto no-repeat;
 }
 
 .shortcut,
@@ -91,6 +92,7 @@ main:has(> .desktop) {
 }
 
 .shortcut:hover,
+.chatbot[aria-expanded="true"],
 .files[aria-expanded="true"],
 .hd[aria-expanded="true"],
 .shortcut:focus-visible {
@@ -131,6 +133,13 @@ main:has(> .desktop) {
   height: auto;
 }
 
+.chat {
+  composes: terminal;
+  width: min(47vw, 42.25rem);
+  height: auto;
+  border-radius: 15px;
+}
+
 .photos {
   composes: terminal;
   width: 76%;
@@ -139,6 +148,7 @@ main:has(> .desktop) {
 }
 
 .photos,
+.chat,
 .explorer,
 .display {
   display: flex;
@@ -147,6 +157,7 @@ main:has(> .desktop) {
   max-height: min(94%, 100dvh - 9rem);
 }
 
+.chat,
 .explorer,
 .display {
   container-type: inline-size;
@@ -157,6 +168,18 @@ main:has(> .desktop) {
   box-shadow: 0 22px 65px -7px #000b, 0 4px 12px #0006;
 }
 
+.chat .header {
+  grid-template-columns: 1fr auto 1fr;
+  height: clamp(44px, 7cqw, 46px);
+  padding: 0 1rem;
+  border-color: #2c4039;
+}
+
+.chat .title {
+  justify-self: center;
+  font-weight: 600;
+}
+
 .explorer .header,
 .display .header {
   height: clamp(2.75rem, 6.08cqw, 3.125rem);
@@ -164,16 +187,26 @@ main:has(> .desktop) {
   border-color: #2c4039;
 }
 
+.chat .title,
 .explorer .title,
 .display .title {
   font-size: 0.875rem;
 }
 
 @media (width > 61rem) and (height > 32rem) {
-  /* Fade the clipped edge of the wallpaper lettering until Files is moved. */
+  /* Fade the clipped edge of the wallpaper lettering until the window is moved. */
+  .desktop {
+    --faded-wallpaper: linear-gradient(90deg, #202024 12%, transparent 24%), var(--wallpaper);
+  }
+
   .desktop:has(.explorer:not([data-moved])) {
-    background-image: linear-gradient(90deg, #202024 12%, transparent 24%),
-      url("/images/stories/Desktop.png");
+    background-image: var(--faded-wallpaper);
+  }
+
+  @media (width < 108rem) {
+    .desktop:has(.chat:not([data-moved])) {
+      background-image: var(--faded-wallpaper);
+    }
   }
 }
 
@@ -185,8 +218,16 @@ main:has(> .desktop) {
   }
 }
 
+@media (min-width: 108rem) and (height > 32rem) {
+  .chat {
+    top: 1rem;
+    translate: none;
+  }
+}
+
 @media (max-width: 61rem), (max-height: 32rem) {
   .photos,
+  .chat,
   .explorer,
   .display {
     position: fixed;
@@ -198,6 +239,10 @@ main:has(> .desktop) {
 
   .display {
     width: min(94vw, 36rem);
+  }
+
+  .chat {
+    width: min(92vw, 42.25rem);
   }
 
   .explorer {
