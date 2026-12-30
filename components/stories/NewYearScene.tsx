@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 
-const TV_URL = "https://youtu.be/dQw4w9WgXcQ?si=LULLAxA8dmSRbQkP";
+const TV_URL = "https://www.youtube.com/watch?v=JitTrcOZnnc";
 
 // Screen corners in each GIF's native pixels, clockwise from the top left.
 const tvScreens = {
