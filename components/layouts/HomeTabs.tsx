@@ -44,7 +44,7 @@ export default function HomeTabs() {
         </p>
         <p>
           You&apos;ll meet Leo &amp; Cate, the first cyber couple to communicate
-          at 1.6 Tbps, in one of my stories. A little romance, a lot of bandwidth.
+          at 1.6 Tbps, in one of my stories. Lots of high bandwidth romance.
         </p>
       </TabsContent>
     </Tabs>

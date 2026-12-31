@@ -25,6 +25,12 @@ Add project images to `public/images/projects/`.
 See the [Projects editing guide](docs/projects.md) for a complete example, all
 editable fields, image sizing, links, and instructions for adding or removing projects.
 
+### Cate voice chat
+
+The Chatbot shortcut on Leo & Cate opens Chat.LC. See the
+[setup guide](docs/cate-chat.md) for Grok credentials, the character notes,
+session controls and Vercel deployment.
+
 ### Editing Experiences
 
 Edit [`app/(home)/about/content.ts`](<app/(home)/about/content.ts>) to change roles,

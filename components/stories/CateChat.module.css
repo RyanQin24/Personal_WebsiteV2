@@ -43,8 +43,13 @@
   transform: scaleY(1);
 }
 
-/* Simulate the quick attack and slower decay of a voice level meter. */
+/* Simulation is only for the keyless preview. Live levels are measured in the audio worklet. */
 @media (prefers-reduced-motion: no-preference) {
+  .meter[data-live="true"] g {
+    transform: scaleY(var(--level, 0.18));
+    transition: transform 65ms linear;
+  }
+
   .meter[data-active="true"] g {
     animation: level 2.6s ease-in-out infinite;
   }
@@ -69,17 +74,25 @@
   align-items: center;
   gap: 8px;
   margin: 0 0 27px;
-  color: #ff686e;
+  max-width: 94%;
+  text-align: center;
+  text-wrap: balance;
+  color: #95dfff;
   letter-spacing: 0.01em;
+}
+
+.status[data-alert="true"] {
+  color: #ff686e;
 }
 
 .status::before {
   content: "";
+  flex: none;
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: currentColor;
-  box-shadow: 0 0 9px #ff4444ae;
+  box-shadow: 0 0 9px currentColor;
 }
 
 .controls {
@@ -124,6 +137,11 @@
   color: #ff898d;
   border-color: #a24c5a;
   background: #311d2b;
+}
+
+.controls button:disabled {
+  opacity: 0.65;
+  cursor: wait;
 }
 
 .controls button:hover {

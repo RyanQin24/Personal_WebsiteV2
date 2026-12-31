@@ -2,10 +2,11 @@
 
 import { Mic, MicOff, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import Image from "next/image";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState, type Ref } from "react";
+import { checkCate, createCateSession } from "./cateSession";
 import styles from "./CateChat.module.css";
 
-// Build the two ribbons once. Only their height changes with the preview level.
+// Build the two ribbons once. Only their height changes with the audio level.
 function ribbon(second: boolean) {
   return Array.from({ length: 23 }, (_, index) => {
     const fraction = index / 22;
@@ -36,12 +37,14 @@ function ribbon(second: boolean) {
 const front = ribbon(false);
 const back = ribbon(true);
 
-function VoiceMeter({ active }: { active: boolean }) {
+function VoiceMeter({ ref, preview, live }: { ref: Ref<SVGSVGElement>; preview: boolean; live: boolean }) {
   const gradient = useId();
   return (
     <svg
+      ref={ref}
       className={styles.meter}
-      data-active={active}
+      data-active={preview}
+      data-live={live}
       viewBox="0 0 676 152"
       preserveAspectRatio="none"
       fill="none"
@@ -66,13 +69,74 @@ function VoiceMeter({ active }: { active: boolean }) {
   );
 }
 
+type Phase = "checking" | "preview" | "simulating" | "ready" | "connecting" | "live";
+
 export default function CateChat() {
-  const [running, setRunning] = useState(false);
+  const [phase, setPhase] = useState<Phase>("checking");
+  const [notice, setNotice] = useState("");
+  const current = useRef<ReturnType<typeof createCateSession> | null>(null);
+  const meter = useRef<SVGSVGElement>(null);
   const [micMuted, setMicMuted] = useState(false);
   const [speakerMuted, setSpeakerMuted] = useState(false);
+  const live = phase === "live";
+  const preview = phase === "preview" || phase === "simulating";
+  const running = live || phase === "connecting" || phase === "simulating";
   const Microphone = micMuted ? MicOff : Mic;
   const Speaker = speakerMuted ? VolumeX : Volume2;
   const Action = running ? Pause : Play;
+
+  function end(message = "") {
+    current.current?.close();
+    current.current = null;
+    setPhase("ready");
+    setNotice(message);
+    meter.current?.style.removeProperty("--level");
+  }
+
+  useEffect(() => {
+    let mounted = true;
+    checkCate().then(({ enabled }) => {
+      if (mounted) setPhase(enabled ? "ready" : "preview");
+    }).catch(() => {
+      if (mounted) setPhase("preview");
+    });
+    const leave = () => { if (current.current) end("Chat ended"); };
+    const hide = () => { if (document.hidden) leave(); };
+    window.addEventListener("pagehide", leave);
+    document.addEventListener("visibilitychange", hide);
+    return () => {
+      mounted = false;
+      window.removeEventListener("pagehide", leave);
+      document.removeEventListener("visibilitychange", hide);
+      current.current?.close();
+      current.current = null;
+    };
+  }, []);
+
+  function toggleChat() {
+    if (preview) {
+      setPhase(running ? "preview" : "simulating");
+      return;
+    }
+    if (current.current) return end();
+    setPhase("connecting");
+    setNotice("");
+    const session = createCateSession(
+      () => setPhase("live"),
+      (level) => meter.current?.style.setProperty("--level", String(0.18 + level * 0.82)),
+      end,
+    );
+    current.current = session;
+    session.muteMic(micMuted);
+    session.muteSpeaker(speakerMuted);
+    void session.start();
+  }
+
+  let status = "Start shares mic audio with Grok";
+  if (phase === "checking") status = "Checking availability…";
+  if (preview) status = "Development in Progress";
+  if (phase === "connecting") status = "Connecting…";
+  if (live) status = micMuted ? "Microphone muted" : "Voice chat active";
 
   return (
     <div className={styles.chat}>
@@ -85,23 +149,30 @@ export default function CateChat() {
         draggable={false}
         unoptimized
       />
-      <VoiceMeter active={running && !micMuted} />
-      <p role="status" className={styles.status}>Development in Progress</p>
-      <div className={styles.controls} role="group" aria-label="Voice chat preview">
+      <VoiceMeter ref={meter} preview={phase === "simulating" && !micMuted} live={live} />
+      <p role="status" className={styles.status} data-alert={preview || !!notice}>
+        {notice || status}
+      </p>
+      <div className={styles.controls} role="group" aria-label={preview ? "Voice chat preview" : "Voice chat"}>
         <button
           type="button"
           aria-label="Mute microphone"
           aria-pressed={micMuted}
           title={micMuted ? "Unmute microphone" : "Mute microphone"}
-          onClick={() => setMicMuted(!micMuted)}
+          onClick={() => {
+            current.current?.muteMic(!micMuted);
+            setMicMuted(!micMuted);
+          }}
         >
           <Microphone size={22} strokeWidth={1.8} aria-hidden="true" />
         </button>
         <button
           type="button"
           className={styles.action}
-          onClick={() => setRunning(!running)}
-          title="Visual preview only. No audio is recorded or played."
+          onClick={toggleChat}
+          disabled={phase === "checking"}
+          title={preview ? "Visual preview only. No audio is recorded or played."
+            : running ? "Pause and clear this conversation" : "Start a new voice chat with Grok"}
         >
           <Action size={18} fill="currentColor" aria-hidden="true" />
           {running ? "Pause" : "Start"}
@@ -111,7 +182,10 @@ export default function CateChat() {
           aria-label="Mute speaker"
           aria-pressed={speakerMuted}
           title={speakerMuted ? "Unmute speaker" : "Mute speaker"}
-          onClick={() => setSpeakerMuted(!speakerMuted)}
+          onClick={() => {
+            current.current?.muteSpeaker(!speakerMuted);
+            setSpeakerMuted(!speakerMuted);
+          }}
         >
           <Speaker size={22} strokeWidth={1.8} aria-hidden="true" />
         </button>
