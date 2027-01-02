@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/cate": ["./cate-context/**/*"],
   },
+  outputFileTracingExcludes: {
+    // The catalog is built from filenames. The audio is served separately as static assets.
+    "/api/music": ["./public/music/**/*"],
+  },
 };
 
 export default nextConfig;
