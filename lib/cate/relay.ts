@@ -62,7 +62,7 @@ export function bridgeCate(
     send(voice, {
       type: "session.update",
       session: {
-        voice: "eve",
+        voice: "ara",
         instructions: context.instructions,
         turn_detection: { type: "server_vad" },
         resumption: { enabled: false },

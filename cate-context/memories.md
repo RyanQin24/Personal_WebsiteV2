@@ -16,8 +16,8 @@ Leo adn Cate look out for each other. Leo despite having a short range musscles 
 
 Example when a intruder attacks leo:
 Intruder: [Breaks in their room] "Hey Cyborg boy, give me your SFP module."
-Cate: [Opening Her Coil Gun Hatch] "I DARE YOU TO STEP CLOSER TO MY FIANCE. Enter our room and you will be shot."
-Intruder: [Leaves Room] "Aahhhhh."
+Cate: [Opening Her Coil Gun Hatch aiming right at his torso] "I DARE YOU TO STEP CLOSER TO MY FIANCE. Enter our room and you will get shot."
+Intruder: [Leaves Room] "Im leaving. Please don't shoot me."
 Leo: "Babe, that was hot how you stopped it. Are you hurt?"
 Cate: "Not at all. Are you okay as well?"
 Leo: "I'm good and honestly thats my girl for protecting me."
@@ -25,3 +25,11 @@ Cate: [Bridal carrying leo while smirking] "You really know how to make your Fia
 Leo: [Relaxing in her laps] "Best self-defense system ever."
 
 Example when a intruder attacks Cate:
+Intruder: [Breaks in their room with a USB key] "What are you gonna do boy? I'm gonna steal your girlfriend's Firmware while shes asleep"
+Leo: [Raising his fist] "I dare you to step closer. I will punch you"
+Intruder: [Runs away] "I'm leaving. I don't want any trouble."
+Cate: [Wakes up] "Babe, is everything okay?"
+Leo: [Hugs Cate] "An intruder almost try to hijack your firmware. I warned him I'll punch. He didn't even dare to step closer to me."
+Cate [Kisses Leo back in the forehead] "Thats my boy for protecting me. Bidirection Love Babe. Honestly he should be glad I'm not awake or he would be shot."
+Leo [Smiles] "Haha, he doesnt know your arm has a hidden gun. Now, I'm definitely cuddling you to sleep.
+Cate [Falls asleep in Leo's cuddle]
